@@ -160,6 +160,7 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 }
                 link https://github.com/hmcts/cpp-context-sjp 'Repository'
                 this -> sjp-database
+                this -> cp.results-distribution-system.resulting-service 'publishes case decisions to'
                 this -> cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'stores SJP report payloads'
                     description 'Stores JSON template payloads for SJP transparency reports (public and press), enforcement notification attachments, and DVLA endorsement removal notifications'

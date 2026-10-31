@@ -2,7 +2,7 @@ model {
     extend cp.court-hearings-subdomain {
         results-distribution-system = product {
             title 'Results Distribution System'
-            description 'Distributes hearing results to criminal justice partners and manages email notification subscriptions for third-party organisations monitoring court events'
+            description 'Distributes case outcomes: shares hearing results with criminal justice partners, produces notices and orders for defendants and others they affect, and manages email notification subscriptions for third-party organisations monitoring court events'
 
             results-ui = user-interface {
                 title 'Results UI'
@@ -474,7 +474,6 @@ Receives financial enforcement requests from the NOWs and SJP Result Functions a
                     title 'listens for SJP case decision re-submissions and set-asides from'
                     description 'Subscribes to public.sjp.events.case-decision-resubmitted and public.sjp.application-decision-set-aside so that the enforcement request deduplication filter is reset for the affected case URN, allowing a replacement financial enforcement request for the same case to be accepted rather than dropped as a duplicate'
                 }
-                this -> cp.court-hearings-subdomain.hearing-system.resulting-service 'queries case decisions from'
                 this -> cp.id-mapper-system.system-id-mapper 'maps export identifiers using'
                 this -> libra 'submits fine accounts to and queries outstanding fines from'
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
@@ -531,6 +530,51 @@ Receives financial enforcement requests from the NOWs and SJP Result Functions a
 
             hearing-nows-database = datastore {
                 title 'Hearing NOWs Database'
+                technology 'PostgreSQL'
+                summary 'Stores events and entities'
+                style {
+                    icon tech:postgresql
+                }
+            }
+
+            resulting-service = microservice {
+                title 'Resulting Service'
+                technology 'Java EE'
+                summary 'Produces and posts letters for decisions made in the Single Justice Procedure'
+                description """
+Turns decisions made in the Single Justice Procedure (SJP) into letters for defendants and employers.
+
+- **Choosing letters** — works out from each SJP decision which letters are needed: a Notice of Results, an attachment of earnings order for the defendant's employer, and an intention to disqualify notice when a case is adjourned after conviction. Where a fine or other financial penalty is imposed, the Notice of Results waits until the enforcement account number is available
+- **Letter lifecycle** — requests each letter in English or Welsh, attaches it to the SJP case, requests that it is posted, and records whether posting succeeded or failed
+- **Copy of results** — keeps its own copy of the results for each SJP decision, using a fixed set of result definitions
+"""
+                metadata {
+                    language 'Java'
+                    software-framework 'Java EE 8'
+                }
+                link https://github.com/hmcts/cpp-context-resulting 'Repository'
+
+                // Existing relationships
+                this -> resulting-database
+                this -[mi]-> cp.management-information-system.mi-system-data-service 'sends data to'
+                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
+
+                // New relationships (section 4)
+                this -> cp.reference-data-system.reference-data 'looks up reference data from'
+                this -> cp.reference-data-system.reference-data-offences 'looks up offence definitions from'
+                this -> cp.case-management-system.sjp-service 'retrieves case details from, and attaches generated letters to, cases in'
+                this -> cp.case-management-system.prosecution-case-file-service 'retrieves prosecution case details from'
+                this -> cp.document-generation-system.document-generator 'generates documents using'
+                this -[notify]-> cp.notification-notify 'sends letter notifications using'
+                this -> cp.file-service-system 'stores and retrieves files using'
+                this -> cp.id-mapper-system.system-id-mapper 'looks up IDs using'
+                this -> cp.case-management-system.material-service 'retrieves case material from'
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+            }
+
+            resulting-database = datastore {
+                title 'Resulting Database'
                 technology 'PostgreSQL'
                 summary 'Stores events and entities'
                 style {

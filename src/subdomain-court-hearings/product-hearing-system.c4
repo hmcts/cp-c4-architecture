@@ -7,7 +7,7 @@ model {
             court-hearing-ui = user-interface {
                 title 'Court Hearing UI'
                 technology 'Angular'
-                summary 'Provides functionality for managing hearings'
+                summary 'Provides functionality for managing hearings, including entering pleas, verdicts and results for each offence'
                 metadata {
                     language 'TypeScript'
                     software-framework 'Angular'
@@ -58,6 +58,14 @@ model {
             hearing-service = microservice {
                 title 'Hearing Service'
                 technology 'Java EE'
+                summary 'Records what happens in hearings, including pleas, verdicts and results, and derives conviction dates'
+                description """
+Owns the record of each hearing and what was decided in it.
+
+- **Pleas and verdicts** — records pleas (including indicated pleas) and verdicts for each offence and court application. Pleas and verdicts are held separately from hearing results, and verdict and plea types are looked up from Reference Data
+- **Conviction dates** — derives the conviction date of an offence or court application from a guilty plea or guilty verdict, and removes it when that plea or verdict is replaced
+- **Results** — records draft results and shares them when the hearing is resulted
+"""
                 metadata {
                     language 'Java'
                     software-framework 'Java EE 8'
@@ -71,7 +79,10 @@ model {
 
                 // New relationships (section 3)
                 this -> cp.reference-data-system.reference-data 'looks up reference data from'
-                this -> cp.case-management-system.progression-service 'updates case progression using'
+                this -> cp.case-management-system.progression-service {
+                    title 'publishes pleas, verdicts and hearing updates to'
+                    description 'Plea and verdict updates for each offence are published as events, which Progression applies to its copy of the prosecution case'
+                }
                 this -> cp.case-management-system.material-service 'manages case material using'
                 this -[notify]-> cp.notification-notify 'sends notifications using'
                 this -> cp.results-distribution-system.staging-enforcement-service 'queries defendant outstanding fines from'
@@ -87,35 +98,6 @@ model {
                 this -> cp.scheduling-and-listing-system.court-scheduler-service 'creates provisional courtroom bookings using' {
                     technology 'JSON/HTTPS'
                 }
-            }
-
-            resulting-service = microservice {
-                title 'Resulting Service'
-                technology 'Java EE'
-                summary 'Handles the entry and management of hearing results'
-                metadata {
-                    language 'Java'
-                    software-framework 'Java EE 8'
-                }
-                link https://github.com/hmcts/cpp-context-resulting 'Repository'
-
-                // Existing relationships
-                this -> resulting-database
-                this -[mi]-> cp.management-information-system.mi-system-data-service 'sends data to'
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
-
-                // New relationships (section 4)
-                this -> cp.reference-data-system.reference-data 'looks up reference data from'
-                this -> cp.reference-data-system.reference-data-offences 'looks up offence definitions from'
-                this -> cp.case-management-system.sjp-service 'retrieves SJP case details from'
-                this -> cp.case-management-system.prosecution-case-file-service 'retrieves prosecution case details from'
-                this -> cp.document-generation-system.document-generator 'generates documents using'
-                this -[notify]-> cp.notification-notify 'sends letter notifications using'
-                this -> cp.file-service-system 'stores and retrieves files using'
-                this -> cp.id-mapper-system.system-id-mapper 'looks up IDs using'
-                this -> cp.case-management-system.material-service 'retrieves case material from'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
             }
 
             staging-darts = microservice {
@@ -140,15 +122,6 @@ model {
 
             hearing-database = datastore {
                 title 'Hearing Database'
-                technology 'PostgreSQL'
-                summary 'Stores events and entities'
-                style {
-                    icon tech:postgresql
-                }
-            }
-
-            resulting-database = datastore {
-                title 'Resulting Database'
                 technology 'PostgreSQL'
                 summary 'Stores events and entities'
                 style {

@@ -21,18 +21,19 @@ views 'Case Administration / Case Management System' {
     view case-management-system-container-view of cp.case-management-system {
         title '[Container View] Case Management System'
         include *
-        include cp.spi
-        include cp.hearing-system
-        include cp.scheduling-and-listing-system
+        include cp.case-administration-subdomain
         exclude * -> *
-        include * <-> cp.case-management-system._
+
+        // Partners at product level (typed, no enumeration)
+        include element.kind = product <-> cp.case-management-system._
+        include element.kind = shared-component <-> cp.case-management-system._
+        include element.kind = external-system <-> cp.case-management-system._
+        include element.kind = actor <-> cp.case-management-system._
         include cp.case-management-system._ <-> cp.case-management-system._
-        include cp.court-hearings-subdomain.hearing-system.*
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared or kind is ui-link
 
-
-        style cp.case-administration-subdomain.*, cp.court-hearings-subdomain.* {
+        style cp.work-management-system, cp.advocate-portal, cp.case-document-knowledge-system, cp.court-hearings-subdomain.*, cp.case-ingestion-subdomain.*, cp.scheduling-and-listing-subdomain.* {
             color secondary
         }
     }

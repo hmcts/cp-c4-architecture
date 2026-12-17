@@ -55,7 +55,16 @@ Note: the API also carries a set of legacy CPS-oriented serve and material endpo
             staging-prosecutors-database = datastore {
                 title 'Staging Prosecutors Database'
                 technology 'PostgreSQL'
-                summary 'Stores CPPI event-sourced prosecution submissions, POCA aggregates, and the submission status viewstore'
+                summary 'Loading bay for Non-Police Prosecutor Criminal cases'
+                metadata {
+                    primary-entities ['NPP Criminal cases', 'defendants', 'offences', 'prosecuting organisation and results']
+                    data-owner 'Case Materials and Ingestion team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where 'Results can be fetched by the prosecuting organisation and also sent to legal aid agency'
+                }
                 style {
                     icon tech:postgresql
                 }

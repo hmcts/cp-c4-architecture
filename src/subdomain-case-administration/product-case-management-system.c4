@@ -118,7 +118,16 @@ Authentication is per-user via the IdAM platform (one username and password per 
             progression-database = datastore {
                 title 'Progression Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'The primary database for criminal case management. Holds the master record for these cases as they progress through the justice process.'
+                metadata {
+                    primary-entities ['Case', 'Defendant', 'Offences', 'Applications', 'Results']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'Yes'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where 'Case updates are sent out to various prosecuting organisations, legal aid teams, DCS (judiciary system)'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -145,7 +154,15 @@ Authentication is per-user via the IdAM platform (one username and password per 
             prosecution-case-file-database = datastore {
                 title 'Prosecution Case File Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary "Used to store/help ingest new cases - sits in front of the progression database acting as a 'staging area'. Receives cases from case ingestion before passing them to either Progression or SJP."
+                metadata {
+                    primary-entities ['Case', 'Defendant', 'Offences', 'Applications', 'Results']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'Yes'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -172,7 +189,16 @@ Authentication is per-user via the IdAM platform (one username and password per 
             sjp-database = datastore {
                 title 'SJP Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'The primary database for Single Justice Process (SJP) case management. Holds the master record for these cases as they progress through the SJP process.'
+                metadata {
+                    primary-entities ['Case', 'Defendant', 'Offences', 'Applications', 'Results']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'Yes'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where 'Case updates are sent out to various prosecuting organisations (such as DVLA, TV Licencing etc).'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -192,7 +218,15 @@ Authentication is per-user via the IdAM platform (one username and password per 
             assignment-database = datastore {
                 title 'Assignment Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Has been decommissioned - no longer an active database - please see https://tools.hmcts.net/jira/browse/CIMD-378'
+                metadata {
+                    primary-entities ['n/a']
+                    data-owner 'n/a'
+                    stores-pii 'n/a'
+                    stores-protected-characteristics 'n/a'
+                    data-retention-rules 'n/a'
+                    shared-externally 'n/a'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -219,7 +253,15 @@ Authentication is per-user via the IdAM platform (one username and password per 
             application-court-orders-database = datastore {
                 title 'Application Court Orders Database'
                 technology 'PostgreSQL'
-                summary 'Stores court order events and a queryable view of active and removed court orders by defendant, hearing, and case'
+                summary 'Primary database for recording court orders made as a result of a hearing'
+                metadata {
+                    primary-entities ['Court Orders']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -242,7 +284,15 @@ Authentication is per-user via the IdAM platform (one username and password per 
             unified-search-datastore = datastore {
                 title 'Unified Search Datastore'
                 technology 'Elasticsearch'
-                summary 'Indexes and stores case data for search'
+                summary 'Used to power the case search function on the home pages of the Common Platform'
+                metadata {
+                    primary-entities ['Case']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:elasticsearch
                 }
@@ -270,7 +320,15 @@ Authentication is per-user via the IdAM platform (one username and password per 
             material-database = datastore {
                 title 'Material Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Stores the metadata and pointers to Common Platforms Case Material physical storage (currently Alfresco)'
+                metadata {
+                    primary-entities ['Case Material', 'Structured forms']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -297,7 +355,15 @@ Authentication is per-user via the IdAM platform (one username and password per 
             archiving-database = datastore {
                 title 'Archiving Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Not operational yet. When live, it will be used to track when cases are due to be archived and kick-off the case archiving.'
+                metadata {
+                    primary-entities ['Case']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -320,7 +386,16 @@ Authentication is per-user via the IdAM platform (one username and password per 
             staging-dcs-database = datastore {
                 title 'Staging DCS Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Stores case & case materials that are synchronised with the DCS judiciary system'
+                metadata {
+                    primary-entities ['Case', 'Defendant', 'Offences', 'Documents']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'Yes'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where 'Data is shared with the judiciary (DCS system)'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -345,7 +420,15 @@ Authentication is per-user via the IdAM platform (one username and password per 
             correspondence-database = datastore {
                 title 'Correspondence Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Used to create and record correspondence (email, SMS, letters and phone calls) exchanged with parties related to a case'
+                metadata {
+                    primary-entities ['Additional contacts', 'correspondence log', 'correspondence materials']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -374,7 +457,15 @@ Authentication is per-user via the IdAM platform (one username and password per 
             case-management-database = datastore {
                 title 'Case Management Database'
                 technology 'PostgreSQL'
-                summary 'Stores case entities (not CQRS)'
+                summary 'Stores Civil bulk/group cases and the lead case in the group. Other cases in the group are only held in Progression.'
+                metadata {
+                    primary-entities ['Group civil cases', 'Lead civil cases', 'defendants', 'offences']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }

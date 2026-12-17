@@ -89,7 +89,16 @@ Note: because the service accepts file uploads, its command API uses a custom in
             staging-spi-database = datastore {
                 title 'Staging SPI Database'
                 technology 'PostgreSQL'
-                summary 'Stores SPI event-sourced aggregates, outbound operational interface message history, and case result history'
+                summary 'Loading bay for Criminal cases from CPS/Police.'
+                metadata {
+                    primary-entities ['Criminal cases', 'defendants', 'offences', 'prosecuting organisation and results']
+                    data-owner 'Case Materials and Ingestion team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where 'Results can be fetched by the prosecuting organisation and also sent to legal aid agency'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -98,7 +107,15 @@ Note: because the service accepts file uploads, its command API uses a custom in
             filter-routing-configuration = datastore {
                 title 'Filter Routing Configuration'
                 technology 'Azure Storage (File Share + Table)'
-                summary 'Stores case filter-in rules (CSV on File Share) and tracks ejected and filtered case URNs (Table Storage)'
+                summary 'Used as part of DLRM to determine the correct routing for migrated cases within Case Progression'
+                metadata {
+                    primary-entities ['Business rules']
+                    data-owner 'Case Materials and Ingestion team'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:azure
                 }

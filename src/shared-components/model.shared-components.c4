@@ -50,7 +50,15 @@ Besides its generic outbound role, this service also acts as an inbound email ad
             id-mapper-database = datastore {
                 title 'Id Mapper Database'
                 technology 'PostgreSQL'
-                summary 'Stores identifier mappings'
+                summary 'Maps an external ID (from a 3rd party/system) to a Common Platform ID'
+                metadata {
+                    primary-entities ['Internal IDs', 'External IDs']
+                    data-owner 'Platform Engineering'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -77,7 +85,15 @@ Besides its generic outbound role, this service also acts as an inbound email ad
             scheduling-database = datastore {
                 title 'Scheduling Database'
                 technology 'PostgreSQL'
-                summary 'Stores scheduled jobs and events'
+                summary 'Stores all the scheduled jobs that run on the Common Platform'
+                metadata {
+                    primary-entities ['Scheduled jobs']
+                    data-owner 'Platform Engineering'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -104,7 +120,15 @@ Besides its generic outbound role, this service also acts as an inbound email ad
             notification-database = datastore {
                 title 'Notification Database'
                 technology 'PostgreSQL'
-                summary 'Stores notification subscriptions and events'
+                summary 'Used to return newly created entity IDs to the UI e.g. case_id, defendant_id etc'
+                metadata {
+                    primary-entities ['IDs']
+                    data-owner 'Common Platform Product Owners'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -172,7 +196,15 @@ Besides its generic outbound role, this service also acts as an inbound email ad
             users-and-groups-database = datastore {
                 title 'Users and Groups Database'
                 technology 'PostgreSQL'
-                summary 'Stores user and group data'
+                summary "Used to support Common Platform's credential management i.e. RBAC, permissions etc"
+                metadata {
+                    primary-entities ['Users & User credentials']
+                    data-owner 'Security/Access Control'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -233,7 +265,15 @@ Supports two inbound transports via a configuration switch: the current default 
                 #flagged-for-deprecation
                 title 'Support Database'
                 technology 'PostgreSQL'
-                summary 'Stores feedback events and the feedback view store'
+                summary 'Stores customer feedback in response to Common Platform support issues'
+                metadata {
+                    primary-entities ['Customer Feedback']
+                    data-owner 'Platform Engineering'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -260,7 +300,15 @@ Supports two inbound transports via a configuration switch: the current default 
             system-announcement-database = datastore {
                 title 'System Announcement Database'
                 technology 'PostgreSQL'
-                summary 'Stores system announcements'
+                summary 'Used to store and send system wide messages'
+                metadata {
+                    primary-entities ['System messages']
+                    data-owner 'Common Platform Product Owners'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -293,7 +341,15 @@ Supports two inbound transports via a configuration switch: the current default 
             reference-data-database = datastore {
                 title 'Reference Data Database'
                 technology 'PostgreSQL'
-                summary 'Stores reference data'
+                summary 'Primary ref data database within Common Platform. Fed by PSS and Static Data Patch (SDP).'
+                metadata {
+                    primary-entities ['Various ref data entities']
+                    data-owner 'Standing data team'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -315,7 +371,15 @@ Supports two inbound transports via a configuration switch: the current default 
             reference-data-offences-database = datastore {
                 title 'Reference Data Offences Database'
                 technology 'PostgreSQL'
-                summary 'Stores offence reference data'
+                summary 'Stores offence data - fed from PSS.'
+                metadata {
+                    primary-entities ['Offences Ref Data']
+                    data-owner 'Standing data team'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -341,7 +405,15 @@ Supports two inbound transports via a configuration switch: the current default 
             pnld-offences-database = datastore {
                 title 'PNLD Offences Database'
                 technology 'PostgreSQL'
-                summary 'Stores PNLD offence data'
+                summary 'No longer in active use. All offence data (including PNLD) is now fed into the Reference Data Offences Database via PSS.'
+                metadata {
+                    primary-entities ['n/a']
+                    data-owner 'n/a'
+                    stores-pii 'n/a'
+                    stores-protected-characteristics 'n/a'
+                    data-retention-rules 'n/a'
+                    shared-externally 'n/a'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -376,7 +448,15 @@ Supports two inbound transports via a configuration switch: the current default 
             redis-cache = datastore {
                 title 'Redis Cache'
                 technology 'Redis'
-                summary 'Shared Azure Cache for Redis instance'
+                summary 'In memory cache for various frequently accessed data.'
+                metadata {
+                    primary-entities ['User & Groups', 'Reference data', 'Hearing results']
+                    data-owner 'Platform Engineering'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'n/a'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:redis
                 }
@@ -427,7 +507,15 @@ Supports two inbound transports via a configuration switch: the current default 
             file-service-database = datastore {
                 title 'File Service Database'
                 technology 'PostgreSQL'
-                summary 'Stores binary files for all consuming microservices'
+                summary 'Transient storage used to store documents before loading them into Alfresco'
+                metadata {
+                    primary-entities ['Documents']
+                    data-owner 'Platform Engineering'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Temporary storage'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }

@@ -21,6 +21,15 @@ model {
             dlrm-integration-storage = datastore {
                 title 'DLRM Integration Storage'
                 technology 'Azure Blob Storage'
+                summary 'Not operational yet. Will be used to receive Xhibit and Libra cases as part of system migration.'
+                metadata {
+                    primary-entities ['Case and Case Materials']
+                    data-owner 'DLRM Product Owner'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'Yes'
+                    data-retention-rules 'The plan is to migrate the data across in batches and therefore retain data for the duration of the batch + a post migration retention period in case of query/issue.'
+                    shared-externally 'No'
+                }
                 style {
                     icon azure:storage-accounts
                 }
@@ -48,7 +57,15 @@ model {
             staging-dlrm-database = datastore {
                 title 'Staging DLRM Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Not operational yet. Will receive cases from DLRM Integration Storage, perform basic data validation and forward cases on to Prosecution Case File DLRM database'
+                metadata {
+                    primary-entities ['Case']
+                    data-owner 'DLRM Product Owner'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'Yes'
+                    data-retention-rules 'The plan is to migrate the data across in batches and therefore retain data for the duration of the batch + a post migration retention period in case of query/issue.'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -72,7 +89,15 @@ model {
             pcf-dlrm-database = datastore {
                 title 'Prosecution Case File DLRM Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Not operational yet. Will be used to perform business rules validation of migrated cases prior to forwarding on to the Progression service.'
+                metadata {
+                    primary-entities ['Case']
+                    data-owner 'DLRM Product Owner'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'Yes'
+                    data-retention-rules 'The plan is to migrate the data across in batches and therefore retain data for the duration of the batch + a post migration retention period in case of query/issue.'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }

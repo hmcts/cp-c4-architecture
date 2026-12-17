@@ -51,7 +51,16 @@ Note: the planned Enforcement Integration (CCT-1222) will add a dedicated civil 
             staging-prosecutors-civil-database = datastore {
                 title 'Staging Prosecutors Civil Database'
                 technology 'PostgreSQL'
-                summary 'Stores civil prosecution submission aggregates and the thin submission status viewstore'
+                summary 'Loading bay for Civil cases'
+                metadata {
+                    primary-entities ['Civil cases', 'defendants', 'offences', 'prosecuting organisation and results']
+                    data-owner 'Case Materials and Ingestion team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where 'Results can be fetched by the prosecuting organisation and also sent to legal aid agency'
+                }
                 style {
                     icon tech:postgresql
                 }

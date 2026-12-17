@@ -49,7 +49,15 @@ model {
             fabric-lakehouse = datastore {
                 title 'Fabric Lakehouse'
                 technology 'Microsoft Fabric Lakehouse (Delta)'
-                summary 'Stores processed audit events as Delta tables partitioned by year, month, and day; provides SQL endpoint for querying'
+                summary 'Stores audit information on events/actions undertaken across the Common Platform'
+                metadata {
+                    primary-entities ['Events/Actions']
+                    data-owner 'Unknown'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:azure
                 }

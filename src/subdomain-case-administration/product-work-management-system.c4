@@ -100,7 +100,15 @@ No service has been found that subscribes to `public.boxwork-application-complet
             camunda-database = datastore {
                 title 'Camunda Database'
                 technology 'PostgreSQL'
-                summary 'Stores workflow processes and acitivity (Task) information'
+                summary "Camunda is a workflow modelling (BPMN) and execution tool. Also used to record and process tasks/activities such as 'booking a interpreter'."
+                metadata {
+                    primary-entities ['Business processes', 'tasks/activities.']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }

@@ -50,7 +50,15 @@ model {
             defence-database = datastore {
                 title 'Defence Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Used by defence organisations to record themselves as representing defendants in cases'
+                metadata {
+                    primary-entities ['Defendant', 'Defence organisation', 'Case']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }

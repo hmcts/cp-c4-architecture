@@ -121,7 +121,16 @@ model {
             listing-database = datastore {
                 title 'Listing Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Primary database for the Listing function'
+                metadata {
+                    primary-entities ['Court List', 'Hearing', 'Cases', 'Applications']
+                    data-owner 'Scheduling and Listing Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where 'Listings are sent to Victim Pathfinder so that victims are kept informed'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -130,7 +139,15 @@ model {
             scsl-database = datastore {
                 title 'SCSL Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Primary database for the Scheduling function'
+                metadata {
+                    primary-entities ['Court Schedule']
+                    data-owner 'Scheduling and Listing Team'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules '6 months'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -191,7 +208,15 @@ model {
             court-list-publishing-database = datastore {
                 title 'Court List Publishing Database'
                 technology 'PostgreSQL'
-                summary 'Stores court list publication status'
+                summary 'Outbound staging area used to publish court lists/schedules to the HMCTS Court and Tribunal Hearings (CaTH) team'
+                metadata {
+                    primary-entities ['Court List', 'Hearing', 'Cases', 'Applications']
+                    data-owner 'Scheduling and Listing Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }

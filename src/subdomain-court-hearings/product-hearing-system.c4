@@ -141,7 +141,15 @@ model {
             hearing-database = datastore {
                 title 'Hearing Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Primary database for the Hearings function'
+                metadata {
+                    primary-entities ['Hearing', 'Hearing attendance', 'Courtroom', 'Courthouse', 'Hearing result', 'Application', 'Case']
+                    data-owner 'Hearing Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'Yes'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -150,7 +158,15 @@ model {
             resulting-database = datastore {
                 title 'Resulting Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Used to support the creation and storage of hearing results prior to NOWs production.'
+                metadata {
+                    primary-entities ['Results']
+                    data-owner 'Hearing Team'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -159,7 +175,15 @@ model {
             staging-darts-database = datastore {
                 title 'Staging DARTS Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Outbound staging area used to publish audio transcripts of hearings to the DARTS system'
+                metadata {
+                    primary-entities ['Audio transcripts + court room events that occurred during the hearing (Crown Courts only)']
+                    data-owner 'Hearing Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'Yes'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }

@@ -60,7 +60,15 @@ Maintains a versioned catalogue of preset queries (case-level and defendant-leve
             case-document-knowledge-database = datastore {
                 title 'Case Document Knowledge Database'
                 technology 'PostgreSQL'
-                summary 'Stores the preset query catalogue, generated case and defendant answers, tracked case documents, ingestion status, and scheduled ingestion requests'
+                summary 'Supports an AI process which reads incoming case documents and produced a case summary for the court admins to use.'
+                metadata {
+                    primary-entities ['Case Summary']
+                    data-owner 'Case Admin Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }

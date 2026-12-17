@@ -23,7 +23,15 @@ model {
             mi-system-data-database = datastore {
                 title 'MI System Data Database'
                 technology 'PostgreSQL'
-                summary 'Stores MI system data model'
+                summary 'Not in active use. Originally intended for operational reporting - but this is now running from the MI Report Data Database instead'
+                metadata {
+                    primary-entities ['n/a']
+                    data-owner 'n/a'
+                    stores-pii 'n/a'
+                    stores-protected-characteristics 'n/a'
+                    data-retention-rules 'n/a'
+                    shared-externally 'n/a'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -68,7 +76,15 @@ model {
             mi-report-data-database = datastore {
                 title 'MI Report Data Database'
                 technology 'PostgreSQL'
-                summary 'Stores MI report data for export'
+                summary 'Commonly referred to as the "MI Assembly Area". Stores data for analytics and reporting.'
+                metadata {
+                    primary-entities ['Case', 'Defendant', 'Offence', 'Hearing', 'Application and many more']
+                    data-owner 'MI Product Owner'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'Yes'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }

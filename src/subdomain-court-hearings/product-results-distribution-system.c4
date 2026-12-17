@@ -81,7 +81,15 @@ Manages hearing results and coordinates their distribution to criminal justice p
             results-database = datastore {
                 title 'Results Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Primary database for the Hearing Results function'
+                metadata {
+                    primary-entities ['Hearing results']
+                    data-owner 'Results Distribution Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -249,7 +257,16 @@ Triggered per resulted hearing via a service-owned Service Bus queue (`pcr.heari
             pcr-database = datastore {
                 title 'PCR Database'
                 technology 'PostgreSQL'
-                summary 'Stores immutable Prison Court Register version rows, normalised per defendant per hearing, with a 30-day retention window'
+                summary 'Stores Prison Court Register summaries so that they can be retrieved by subscribers'
+                metadata {
+                    primary-entities ['PCR summaries']
+                    data-owner 'Results Distribution Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules '30 day retention window'
+                    shared-externally 'Yes'
+                    shared-externally-where 'Once notified, subscribers can callback and retrieve PCR summary data'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -281,7 +298,16 @@ Triggered per resulted hearing via a service-owned Service Bus queue (`pcr.heari
             document-subscription-database = datastore {
                 title 'Document Subscription Database'
                 technology 'PostgreSQL'
-                summary 'Stores subscriber registrations and hearing result document records'
+                summary 'Allows interested 3rd parties to subscribe to different results event types e.g. NOWs and PCRs . When a new result is published, subscribers receive a notification and link to callback and download the relevant documentation'
+                metadata {
+                    primary-entities ['Subscriber & Subscriptions']
+                    data-owner 'Results Distribution Team'
+                    stores-pii 'No'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where '3rd party subscribers - as of Dec 2026, the only subscriber is HMPPS'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -430,16 +456,16 @@ When a court clerk shares hearing results, the service automatically evaluates a
             subscriptions-database = datastore {
                 title 'Subscriptions Database'
                 technology 'PostgreSQL'
-                summary 'Stores subscription definitions, subscriber emails, event type filters, and court associations'
-                description """
-Stores all data needed to evaluate and deliver subscription notifications.
-
-- **Subscriptions** — name, owning organisation, and active/inactive status
-- **Subscribers** — email addresses of individuals receiving notifications for each subscription
-- **Event types** — which hearing events the subscription monitors (e.g. plea changes, verdicts, remand status)
-- **Filters** — optional narrowing criteria such as defendant name, case reference, age, gender, or offence
-- **Courts** — which court locations the subscription applies to
-"""
+                summary 'Allows interested 3rd parties to subscribe to different results event types e.g. NOWs and PCRs . When a new result is published, subscribers receive an email with the PDF attached.'
+                metadata {
+                    primary-entities ['Subscriber & Subscriptions']
+                    data-owner 'Results Distribution Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where '3rd party subscribers'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -484,7 +510,16 @@ Receives financial enforcement requests from the NOWs and SJP Result Functions a
             staging-enforcement-database = datastore {
                 title 'Staging Enforcement Database'
                 technology 'PostgreSQL'
-                summary 'Stores financial enforcement requests, fine account data, export status, and Libra acknowledgement responses'
+                summary 'Outbound staging area used to publish hearing results (especially fines) to the relevant parties (e.g. defendants and other authorities)'
+                metadata {
+                    primary-entities ['Hearing results']
+                    data-owner 'Results Distribution Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where 'Fine related results are sent to the Enforcement authorities'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -510,7 +545,16 @@ Receives financial enforcement requests from the NOWs and SJP Result Functions a
             staging-dvla-database = datastore {
                 title 'Staging DVLA Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Outbound staging area used to publish hearing results & NOWs to the DVLA'
+                metadata {
+                    primary-entities ['Hearing results + NOWs']
+                    data-owner 'Results Distribution Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where 'Driving related results are sent to DVLA'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -532,7 +576,16 @@ Receives financial enforcement requests from the NOWs and SJP Result Functions a
             hearing-nows-database = datastore {
                 title 'Hearing NOWs Database'
                 technology 'PostgreSQL'
-                summary 'Stores events and entities'
+                summary 'Stores the NOWs that are sent to downstream stakeholders'
+                metadata {
+                    primary-entities ['NOWs']
+                    data-owner 'Results Distribution Team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'Yes'
+                    shared-externally-where 'Multiple parties depending on the type of NOW. Some go to the Police, others to DVLA, others to HMPPS etc'
+                }
                 style {
                     icon tech:postgresql
                 }

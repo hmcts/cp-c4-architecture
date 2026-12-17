@@ -40,7 +40,15 @@ A Java EE event-sourced service that provides the Common Platform's ingestion ch
             staging-bulkscan-database = datastore {
                 title 'Staging Bulk Scan Database'
                 technology 'PostgreSQL'
-                summary 'Stores scan envelope aggregates, scan document state, and the follow-up queue viewstore'
+                summary 'Loading bay for prosecution paperwork digitised by a third-party scanning bureau'
+                metadata {
+                    primary-entities ['Documents']
+                    data-owner 'Case Materials and Ingestion team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }
@@ -82,7 +90,15 @@ Note: for the document-content query, a custom audit interceptor strips binary c
             prosecution-documentqueue-database = datastore {
                 title 'Prosecution Document Queue Database'
                 technology 'PostgreSQL'
-                summary 'Stores the document-queue event store and the queue viewstore tracking each item through its lifecycle'
+                summary 'Tracks the lifecycle of inbound prosecution documents that require review before (or after) attachment to a case.'
+                metadata {
+                    primary-entities ['Documents']
+                    data-owner 'Case Materials and Ingestion team'
+                    stores-pii 'Yes'
+                    stores-protected-characteristics 'No'
+                    data-retention-rules 'Permanent/Indefinite'
+                    shared-externally 'No'
+                }
                 style {
                     icon tech:postgresql
                 }

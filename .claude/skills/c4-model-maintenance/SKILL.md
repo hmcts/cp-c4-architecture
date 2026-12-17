@@ -92,11 +92,34 @@ my-database = datastore {
     title 'My Database'
     technology 'PostgreSQL'
     summary 'Stores events and entities'
+    metadata {
+        primary-entities ['Case', 'Defendant', 'Offence']
+        data-owner 'Case Administration'
+        stores-pii 'Yes'
+        stores-protected-characteristics 'No'
+        data-retention-rules '7 years after case closure'
+        shared-externally 'Yes'
+        shared-externally-where 'Sent to HMPPS for prisoner case updates'
+    }
     style {
         icon tech:postgresql
     }
 }
 ```
+
+**PostgreSQL database data attributes** (enforced by `npm run test` for every `datastore` with `technology 'PostgreSQL'`):
+
+| Key | Value |
+|-----|-------|
+| `primary-entities` | Non-empty list of the main business entities stored, e.g. `['Case', 'Defendant']` |
+| `data-owner` | Non-empty text: the team or business area that owns the data |
+| `stores-pii` | `'Yes'`, `'No'`, `'Unknown'` or `'n/a'` |
+| `stores-protected-characteristics` | `'Yes'`, `'No'`, `'Unknown'` or `'n/a'` (age, race, religion etc.) |
+| `data-retention-rules` | Non-empty text describing the retention rules |
+| `shared-externally` | `'Yes'`, `'No'`, `'Unknown'` or `'n/a'` |
+| `shared-externally-where` | Text explaining where the data is shared; required when `shared-externally` is `'Yes'` |
+
+Use `'Unknown'` (and `['Unknown']` for entities) for values not yet collected. Values are case-sensitive. LikeC4 does not accept an empty list `[]`. Do not use tags to mirror these values.
 
 ### Relationship syntax
 

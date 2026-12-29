@@ -148,6 +148,7 @@ view my-product-context of cp.my-product {
 - Include every subdomain that has relationships with the product
 - Exclude cross-cutting relationship kinds (`audit`, `mi`, `auth`, `shared`) UNLESS the product IS that cross-cutting system. E.g. the Audit System context view should NOT exclude `[audit]` relationships since showing who sends audit data is the whole point. Same for MI System and `[mi]`.
 - Style external subdomains as `color secondary` to visually distinguish them
+- **Many partners:** when more than about six systems connect to the root, add `autoLayout LeftRight` straight after the title (container views too), so they stack down the page and the diagram stays readable in Confluence
 
 **Container view:**
 
@@ -180,6 +181,8 @@ When styling partners `color secondary`, target the partner *products* only (`cp
 **Key rules for container views:**
 - The `include product._ <-> product._` line is essential — without it, internal relationships between containers (e.g. UI → microservice) will not appear
 - Apply the same cross-cutting exclusion logic as context views (don't exclude the system's own kind)
+- **Users and Groups container view is an exception:** it leaves out the individual `[auth]` relationships, because nearly every product has one. A single stacked box, `cp.other-products`, stands for the products that only check access. Its context view still shows every product.
+- **Placeholders:** `cp.other-products` is of kind `placeholder`, not a real product. Never include it in another view unless that view needs the same treatment; a test lists the views allowed to show one. Don't add relationships to it other than the ones it summarises.
 - Exclude `[ui-link]` relationships (browser navigation between UIs) — they are entry-point context, not container-level integration
 - **Partner granularity convention: product level.** In both context and container views, outside partners appear as *products* (or shared-components / external systems / actors) — never as their leaf services. The typed relationship includes above achieve this without enumerating elements: `element.kind = product <-> product._` matches relationships of the products' *descendants* too, rolling every edge up to the product box. Service-level partner detail belongs in *component* views only.
 - **How LikeC4 draws frames** (needed to reason about these views): a node appears only if some predicate includes it, and it nests under its *closest included ancestor*, skipping un-included levels. `include *` and relationship wildcards auto-add each partner at its outermost group **unless that group is an ancestor of the view root** — those are skipped by the inclusion policy (not a renderer limitation). So other-subdomain products get their subdomain frame for free, while the root's own subdomain frame must be included explicitly (`include cp.my-subdomain`) — do this in every container view so all partner products render symmetrically inside subdomain frames.

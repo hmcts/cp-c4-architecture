@@ -37,3 +37,11 @@ test.for(
 )('Component "%s" has technology', ([, e], { expect }) => {
   expect(e.technology).toBeTruthy()
 })
+
+// Placeholders stand for several products and aren't real, so they mustn't appear by accident
+test('Placeholders are only shown on the views meant to have them', ({ expect }) => {
+  const views = [...likec4model.views()]
+    .filter(v => [...v.nodes()].some(n => n.element?.kind === 'placeholder'))
+    .map(v => v.id)
+  expect(views).toEqual(['users-and-groups-system-container-view'])
+})

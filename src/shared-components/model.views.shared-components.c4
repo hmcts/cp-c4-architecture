@@ -1,37 +1,55 @@
 views 'Shared Components / Users and Groups' {
 
+    // Unlike other views, this shows [auth] relationships, because access control is this system's purpose
     view users-and-groups-system-context of cp.users-and-groups-system {
         title '[System Context] Users and Groups System'
+        autoLayout LeftRight
         include *
         where
-            not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
-        // include cp.court-hearings-subdomain._
-        include cp.scheduling-and-listing-subdomain._
-        // include cp.case-administration-subdomain._
-        // include cp.opami-subdomain._
-        // include cp.case-ingestion-subdomain._
+            not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface or kind is component)
+        include cp.shared-components-subdomain
         exclude * -> *
-        include * <-> cp.users-and-groups-system
-        exclude * <-> *
-            where kind is mi
 
-        style cp.case-administration-subdomain.*, cp.scheduling-and-listing-subdomain.*, cp.case-ingestion-subdomain.* {
+        // Partners at product level
+        include element.kind = product <-> cp.users-and-groups-system
+        include element.kind = shared-component <-> cp.users-and-groups-system
+        include element.kind = external-system <-> cp.users-and-groups-system
+        include element.kind = actor <-> cp.users-and-groups-system
+        exclude cp.other-products
+        exclude * <-> *
+            where kind is audit or kind is mi or kind is shared
+
+        style cp.case-administration-subdomain.*, cp.case-ingestion-subdomain.*, cp.court-hearings-subdomain.*, cp.scheduling-and-listing-subdomain.*, cp.opami-subdomain.*, cp.reference-data-system {
             color secondary
         }
     }
 
+    // Products that only check access are shown as one stacked box, to keep this readable.
+    // The system context view shows each of them.
     view users-and-groups-system-container-view of cp.users-and-groups-system {
         title '[Container View] Users and Groups System'
-        include *
-        // include cp.case-administration-subdomain.case-management-system
-        // include cp.court-hearings-subdomain.hearing-system
-        include cp.scheduling-and-listing-subdomain.scheduling-and-listing-system
-        include cp.shared-components-subdomain.redis-cache-system
+        autoLayout LeftRight
+        include cp.users-and-groups-system, cp.users-and-groups-system._
+        include cp.shared-components-subdomain
+        include cp.case-administration-subdomain, cp.court-hearings-subdomain, cp.opami-subdomain
+        include cp.other-products with {
+            navigateTo users-and-groups-system-context
+        }
         exclude * -> *
-        include * <-> cp.users-and-groups-system._
+
+        // Partners at product level
+        include element.kind = product <-> cp.users-and-groups-system._
+        include element.kind = shared-component <-> cp.users-and-groups-system._
+        include element.kind = external-system <-> cp.users-and-groups-system._
+        include element.kind = actor <-> cp.users-and-groups-system._
         include cp.users-and-groups-system._ <-> cp.users-and-groups-system._
         exclude * <-> *
-            where kind is mi
+            where kind is audit or kind is mi or kind is auth or kind is shared or kind is ui-link
+        include cp.other-products -> cp.users-and-groups-system._
+
+        style cp.case-administration-subdomain.*, cp.court-hearings-subdomain.*, cp.opami-subdomain.*, cp.reference-data-system, cp.other-products {
+            color secondary
+        }
     }
 }
 

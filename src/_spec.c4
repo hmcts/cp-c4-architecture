@@ -32,6 +32,15 @@ specification {
         }
     }
 
+    // Stands for several products on a diagram. Not a real product, so views must include it by name
+    element placeholder {
+        notation "Several products"
+        technology 'Several products'
+        style {
+            multiple true
+        }
+    }
+
     element shared-component {
         notation "Shared Component"
         technology 'Shared Component'

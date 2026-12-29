@@ -22,6 +22,8 @@ export default defineConfig({
     'relationships-csv': async ({ likec4model, ctx }) => {
       const lines = [] as string[]
       for (const r of likec4model.relationships()) {
+        // Placeholders repeat relationships already listed for the real products
+        if (r.source.kind === 'placeholder' || r.target.kind === 'placeholder') continue
         const loc = ctx.locate(r)
         lines.push(
           [

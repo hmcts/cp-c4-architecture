@@ -24,7 +24,7 @@ Package manager is **npm** (the committed lockfile is `package-lock.json` and CI
 
 All architecture is defined in `.c4` files using LikeC4 DSL:
 
-- **`_spec.c4`** — Element/relationship specification (kinds, styles, tags, colors). Defines element types: `actor`, `platform`, `subdomain`, `product`, `shared-component`, `system`, `external-system`, `application`, `microservice`, `functions`, `component`, `service`, `user-interface`, `datastore`, `db-table`. Also defines relationship kinds: `audit`, `auth`, `mi`, `shared`, `solid`, `many-to-many`, `ui-link`.
+- **`_spec.c4`** — Element/relationship specification (kinds, styles, tags, colors). Defines element types: `actor`, `platform`, `subdomain`, `product`, `placeholder` (stands for several products on a diagram), `shared-component`, `system`, `external-system`, `application`, `microservice`, `functions`, `component`, `service`, `user-interface`, `datastore`, `db-table`. Also defines relationship kinds: `audit`, `auth`, `mi`, `shared`, `solid`, `many-to-many`, `ui-link`.
 - **`model.c4`** — Root `cp` system element definition
 - **`model.people.c4`** — Actor definitions (defendants, judges, court staff, etc.)
 - **`model.views.c4`** — Top-level views (system landscape, subdomains overview)
@@ -55,6 +55,7 @@ Tests use Vitest and the generated TypeScript model (`test/likec4-model.ts`, git
 - Many-to-many relationships are only allowed between `db-table` elements
 - All `component` elements must have a `technology` property
 - Every view can be drawn as an SVG
+- `placeholder` elements only appear on the views meant to have them
 
 ### CI/CD
 

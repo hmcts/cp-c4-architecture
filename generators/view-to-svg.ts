@@ -120,6 +120,8 @@ function drawElement(node: any, options: SvgOptions): string {
   const anchor = icon ? 'start' : 'middle'
   const textX = icon ? x + textLeft : x + width / 2
   const out = [shape(node, fill, stroke)]
+  // A second shape behind shows that the element stands for several
+  if (node.style?.multiple) out.unshift(shape({ ...node, x: x + 12, y: y + 12 }, stroke, stroke))
   if (icon) {
     out.push(`<image x="${x + 12}" y="${round(middle - ICON_SIZE / 2)}" width="${ICON_SIZE}" height="${ICON_SIZE}" href="${icon}"/>`)
   }

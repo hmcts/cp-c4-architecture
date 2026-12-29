@@ -24,7 +24,7 @@
   "devDependencies": {
     "@likec4/icons": "^1.46.4",
     "@likec4/mcp": "^1.59.3",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.0.0",
     "likec4": "^1.59.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

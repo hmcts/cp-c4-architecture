@@ -83,6 +83,10 @@ jobs:
       - name: Export diagrams
         run: npx likec4 export png -o dist/images --use-dot
 
+      - name: Export SVG diagrams
+        # custom generator in likec4.config.ts, writes to dist/images next to the PNGs
+        run: npm run generate:svg
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

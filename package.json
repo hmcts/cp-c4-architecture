@@ -18,12 +18,16 @@
     "generate:relationships-csv": "likec4 gen relationships-csv && open ./relationships.csv",
     "generate:product-components-csv": "likec4 gen product-components-csv && open ./product-components.csv",
     "generate:react": "likec4 generate react -o ./react/likec4-views.mjs",
+    "generate:svg": "likec4 gen svg-diagrams",
     "export:png": "likec4 export png -o ./png"
   },
   "devDependencies": {
+    "@likec4/icons": "^1.46.4",
     "@likec4/mcp": "^1.59.3",
     "@types/node": "^24.0.0",
     "likec4": "^1.59.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^7.0.0",
     "vitest": "^5.0.0"
   },

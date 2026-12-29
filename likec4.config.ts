@@ -1,4 +1,7 @@
+import { posix } from 'node:path'
 import { defineConfig } from 'likec4/config'
+import { loadIcons } from './generators/icons'
+import { viewToSvg } from './generators/view-to-svg'
 
 export default defineConfig({
   name: 'common-platform',
@@ -159,6 +162,29 @@ export default defineConfig({
         content: 'Subdomain,Product,Product Type,Component Name,Component Type,Technology\n' +
                  lines.join('\n')
       })
+    },
+    /**
+     * Generates an SVG of every view, next to the PNGs in ./dist/images.
+     * Run it after `likec4 build`, which creates ./dist.
+     */
+    'svg-diagrams': async ({ likec4model, ctx }) => {
+      const views = [...likec4model.views()].map(v => v.$layouted as any)
+      if (views.length === 0) {
+        return ctx.abort('No views found')
+      }
+      const icons = await loadIcons(
+        views.flatMap(v => v.nodes.map((n: any) => n.icon)).filter(icon => icon && icon !== 'none')
+      )
+      for (const view of views) {
+        const folder = posix.dirname(view.sourcePath ?? '')
+        await ctx.write({
+          path: posix.join('dist/images', folder, `${view.id}.svg`),
+          content: viewToSvg(view, {
+            colors: name => likec4model.$styles.colors(name) as any,
+            icon: name => icons.get(name)
+          })
+        })
+      }
     }
   },
 })

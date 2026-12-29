@@ -13,6 +13,7 @@ This is the **Crime Common Platform** architecture model, using [LikeC4](https:/
 - `npm run test` — Run model validation tests (vitest)
 - `npm run generate:model` — Regenerate TypeScript model from .c4 sources to `./test/likec4-model.ts` (also runs on `postinstall`)
 - `npm run generate:relationships-csv` — Generate CSV of all relationships
+- `npm run generate:svg` — Generate an SVG of every view in `./dist/images` (run after `npm run build`)
 - `npm run generate:product-components-csv` — Generate CSV of products and components grouped by subdomain
 
 Package manager is **npm** (the committed lockfile is `package-lock.json` and CI runs `npm install`). Node.js 20+ required.
@@ -46,15 +47,18 @@ The C4 model is organized as: `cp` (system) → subdomains → products/shared-c
 
 Two custom generators produce CSV reports by traversing the model programmatically via the `likec4model` API. They use `ctx.write()` to output files and `ctx.abort()` on error.
 
+A third, `svg-diagrams`, draws every view as an SVG, because LikeC4 has no SVG export. The drawing code is in `generators/`. The diagrams are published at `https://hmcts.github.io/cp-c4-architecture/images/src/{folder}/{view-id}.svg`, so they can be embedded in Confluence.
+
 ### Model Validation (`test/`)
 
 Tests use Vitest and the generated TypeScript model (`test/likec4-model.ts`, gitignored). The global setup regenerates the model before tests run. Current validations:
 - Many-to-many relationships are only allowed between `db-table` elements
 - All `component` elements must have a `technology` property
+- Every view can be drawn as an SVG
 
 ### CI/CD
 
-GitHub Actions (`.github/workflows/pages.yml`) runs validation then builds and deploys to GitHub Pages. The LikeC4 version used by CI comes from `package-lock.json` (upgrades arrive as Renovate PRs); the build job installs Playwright's chromium and graphviz on the runner for PNG export.
+GitHub Actions (`.github/workflows/pages.yml`) runs validation then builds and deploys to GitHub Pages. The LikeC4 version used by CI comes from `package-lock.json` (upgrades arrive as Renovate PRs); the build job installs Playwright's chromium and graphviz on the runner for PNG export. SVGs are exported alongside the PNGs.
 
 ## Conventions for .c4 Files
 

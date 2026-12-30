@@ -185,6 +185,7 @@ model {
                 this -> court-list-publishing-blob-storage 'stores CaTH payloads and generated court list documents in'
                 this -[shared]-> cp.reference-data 'looks up courtroom and enforcement area reference data from'
                 this -[shared]-> cp.document-generator 'renders court list PDF and Word documents using'
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
             }
 

@@ -17,6 +17,11 @@ model {
                     icon tech:angular
                 }
                 link https://github.com/hmcts/cpp-ui-prosecution-casefile 'Repository'
+                this -> cp.users-and-groups {
+                    title 'grants and restricts access to cases, and looks up users and organisations using'
+                    description 'Gives a user access to a case once they have recorded a reason, and restricts a case to named users or lifts the restriction'
+                    technology 'JSON/HTTPS'
+                }
             }
 
             sjp-ui = user-interface {
@@ -33,6 +38,9 @@ model {
                 link https://github.com/hmcts/cpp-ui-sjp 'Repository'
 
                 this -> sjp-service "makes API calls to"
+                this -> cp.users-and-groups 'looks up organisations using' {
+                    technology 'JSON/HTTPS'
+                }
             }
 
             case-management-ui = user-interface {
@@ -49,6 +57,9 @@ model {
                 link https://github.com/hmcts/cpp-ui-case-management 'Repository'
 
                 this -> progression-service "makes API calls to"
+                this -> cp.users-and-groups 'looks up organisations using' {
+                    technology 'JSON/HTTPS'
+                }
             }
 
             prosecutor-ui = user-interface {
@@ -113,6 +124,10 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 this -> application-court-orders-service 'retrieves active court orders by defendant for prosecution case data from'
                 this -> cp.scheduling-and-listing-system.listing-service 'requests court hearings to be listed by and queries hearing data from'
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -> cp.users-and-groups 'looks up users, groups and organisations using' {
+                    technology 'JSON/HTTPS'
+                }
             }
 
             progression-database = datastore {
@@ -140,6 +155,7 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 }
                 this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
             }
 
             prosecution-case-file-database = datastore {
@@ -168,6 +184,10 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 this -[mi]-> cp.management-information-system.mi-system-data-service 'sends data to'
                 this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -> cp.users-and-groups 'looks up users and groups using' {
+                    technology 'JSON/HTTPS'
+                }
             }
 
             sjp-database = datastore {
@@ -238,6 +258,7 @@ Authentication is per-user via the IdAM platform (one username and password per 
 
                 this -> unified-search-datastore
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
             }
 
             unified-search-datastore = datastore {
@@ -266,6 +287,7 @@ Authentication is per-user via the IdAM platform (one username and password per 
                     description 'Retrieves stored binary files (prosecution evidence, court documents, generated PDFs) for Alfresco upload, PDF conversion, and Azure blob archiving'
                 }
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
             }
 
             material-database = datastore {
@@ -293,6 +315,7 @@ Authentication is per-user via the IdAM platform (one username and password per 
                     description 'Stores prosecution case JSON for archive PDF generation by the document generator, and raw case detail JSON for inclusion in archived case ZIP bundles'
                 }
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
             }
 
             archiving-database = datastore {
@@ -316,6 +339,10 @@ Authentication is per-user via the IdAM platform (one username and password per 
 
                 this -> staging-dcs-database
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -> cp.users-and-groups 'looks up organisations using' {
+                    technology 'JSON/HTTPS'
+                }
             }
 
             staging-dcs-database = datastore {
@@ -341,6 +368,7 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 this -> cp.scheduling-and-listing-system.listing-service 'queries hearing data from'
                 this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
             }
 
             correspondence-database = datastore {

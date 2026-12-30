@@ -34,7 +34,17 @@ model {
                 this -> cp.progression-service 'Retrieves case, application and hearing details related to defence clients'
                 this -> cp.reference-data 'Retrieves prosecutor information and public holiday information for data calculations'
                 this -> cp.reference-data-offences 'Retrieves offence particular information related to offences the defence client is being charged with'
-                this -> cp.users-and-groups 'Used for RBAC controls'                
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -> cp.users-and-groups {
+                    title 'grants access to defendants and looks up users and organisations using'
+                    description 'Gives defence organisations and advocates permission to see a defendant, and removes it when they stop representing them'
+                    technology 'JSON/HTTPS'
+                }
+                cp.users-and-groups -> this {
+                    title 'notifies of new organisations'
+                    description 'If the new organisation has a legal aid contract number, defendants already recorded against that number are linked to it'
+                    technology 'JMS'
+                }
                 this -> defence-database
                 this -> cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'stores OPA documents'

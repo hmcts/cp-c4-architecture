@@ -454,7 +454,7 @@ Supports two inbound transports via a configuration switch: the live mode consum
 }
 
 // Not a real product: it stands for all those that check access, so the Users and Groups
-// container view doesn't have to show each one. The real links are on the products themselves.
+// views don't have to show each one. The real links are on the products themselves.
 model {
     extend cp {
         other-products = placeholder {

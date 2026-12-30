@@ -256,6 +256,7 @@ Supports two inbound transports via a configuration switch: the live mode consum
                 link https://github.com/hmcts/cpp-context-system-announcement 'Repository'
 
                 this -> system-announcement-database
+                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
             }
 

@@ -43,7 +43,7 @@ views 'Shared Components / Users and Groups' {
 
     view users-and-groups-system-container-view of cp.users-and-groups-system {
         title '[Container View] Users and Groups System'
-        autoLayout LeftRight
+        autoLayout LeftRight 100 60
         include cp.users-and-groups-system, cp.users-and-groups-system._
         include cp.shared-components-subdomain, cp.case-administration-subdomain, cp.court-hearings-subdomain, cp.opami-subdomain
         include cp.other-products
@@ -79,6 +79,10 @@ views 'Shared Components / Users and Groups' {
         style cp.case-administration-subdomain.*, cp.court-hearings-subdomain.*, cp.opami-subdomain.*, cp.reference-data-system, cp.other-products {
             color secondary
         }
+
+        // Three columns: who uses the system, the system itself, and what it depends on
+        rank source { cp.case-management-system, cp.advocate-portal, cp.hearing-system, cp.results-distribution-system, cp.audit-system, cp.other-products, crime-idam }
+        rank sink { cp.reference-data-system, cp.ssystem-announcement-system, cp.redis-cache-system, cp.users-and-groups-system.users-and-groups-database }
     }
 }
 

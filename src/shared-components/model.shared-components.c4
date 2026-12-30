@@ -460,7 +460,6 @@ model {
     extend cp {
         other-products = placeholder {
             title 'Other Common Platform products'
-            summary 'Check what each user is allowed to do'
 
             this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
         }

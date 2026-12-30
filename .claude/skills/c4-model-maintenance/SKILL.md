@@ -181,6 +181,14 @@ When styling partners `color secondary`, target the partner *products* only (`cp
 **Key rules for container views:**
 - The `include product._ <-> product._` line is essential — without it, internal relationships between containers (e.g. UI → microservice) will not appear
 - Apply the same cross-cutting exclusion logic as context views (don't exclude the system's own kind)
+- **Untangling a crowded view:** try this before laying a view out by hand, because saved layouts go out of date when the model changes. Put the boxes in three columns with rank rules at the end of the view:
+  ```
+  autoLayout LeftRight 100 60    // gaps between columns, and between boxes in a column
+
+  rank source { cp.partner-a, cp.partner-b, some-external-system }     // first column: what uses the system
+  rank sink { cp.reference-data-system, cp.my-product.my-database }    // last column: what it depends on
+  ```
+  Anything not listed falls in between, so add new partners to the right list. Don't use `rank same` for this: it only allows boxes with the same parent. See `users-and-groups-system-container-view`.
 - **The Users and Groups views are an exception (context and container):** they leave out the individual `[auth]` relationships, because nearly every product has one. A single stacked box, `cp.other-products`, stands for the products that only check access. To list those products, search the model for `-[auth]-> cp.users-and-groups`.
 - **Placeholders:** `cp.other-products` is of kind `placeholder`, not a real product. Never include it in another view unless that view needs the same treatment; a test lists the views allowed to show one. Don't add relationships to it other than the ones it summarises.
 - Exclude `[ui-link]` relationships (browser navigation between UIs) — they are entry-point context, not container-level integration

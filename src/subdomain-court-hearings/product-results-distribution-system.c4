@@ -571,6 +571,9 @@ Turns decisions made in the Single Justice Procedure (SJP) into letters for defe
                 this -> cp.case-management-system.material-service 'retrieves case material from'
                 this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
                 this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -> cp.users-and-groups 'looks up user names using' {
+                    technology 'JSON/HTTPS'
+                }
             }
 
             resulting-database = datastore {

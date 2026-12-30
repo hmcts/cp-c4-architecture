@@ -19,6 +19,23 @@ views 'Shared Components / Users and Groups' {
             where kind is audit or kind is mi or kind is auth or kind is shared
         include cp.other-products -> cp.users-and-groups-system
 
+        // These have several links each, which would otherwise be labelled [...]
+        include cp.case-management-system -> cp.users-and-groups-system
+            where kind is not auth
+            with {
+                title 'grants and restricts access to cases, and looks up users and organisations using'
+            }
+        include cp.hearing-system -> cp.users-and-groups-system
+            where kind is not auth
+            with {
+                title 'grants and extends access, and looks up users and organisations using'
+            }
+        include cp.results-distribution-system -> cp.users-and-groups-system
+            where kind is not auth
+            with {
+                title 'looks up users and checks feature toggles using'
+            }
+
         style cp.case-administration-subdomain.*, cp.court-hearings-subdomain.*, cp.opami-subdomain.*, cp.reference-data-system, cp.other-products {
             color secondary
         }
@@ -41,6 +58,23 @@ views 'Shared Components / Users and Groups' {
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared or kind is ui-link
         include cp.other-products -> cp.users-and-groups-system._
+
+        // These have several links each, which would otherwise be labelled [...]
+        include cp.case-management-system -> cp.users-and-groups-system._
+            where kind is not auth
+            with {
+                title 'grants and restricts access to cases, and looks up users and organisations using'
+            }
+        include cp.hearing-system -> cp.users-and-groups-system._
+            where kind is not auth
+            with {
+                title 'grants and extends access, and looks up users and organisations using'
+            }
+        include cp.results-distribution-system -> cp.users-and-groups-system._
+            where kind is not auth
+            with {
+                title 'looks up users and checks feature toggles using'
+            }
 
         style cp.case-administration-subdomain.*, cp.court-hearings-subdomain.*, cp.opami-subdomain.*, cp.reference-data-system, cp.other-products {
             color secondary

@@ -36,6 +36,11 @@ model {
                 this -[auth]-> cp.users-and-groups 'validates user permissions using'
                 this -> cp.results-distribution-system.results-service 'checks defendant tracking status using'
                 this -> cp.scheduling-and-listing-system.listing-service 'searches for available hearings in'
+                this -> cp.users-and-groups {
+                    title 'grants and extends access, and looks up users and organisations using'
+                    description 'Gives a user access to a case once they have recorded a reason, and extends access for magistrates'
+                    technology 'JSON/HTTPS'
+                }
             }
 
             external-services-ui = user-interface {
@@ -96,6 +101,9 @@ Owns the record of each hearing and what was decided in it.
                 // Product-level relationship moved to container (section 7.4)
                 this -> cp.scheduling-and-listing-system.listing-service 'publishes hearing changes to'
                 this -> cp.scheduling-and-listing-system.court-scheduler-service 'creates provisional courtroom bookings using' {
+                    technology 'JSON/HTTPS'
+                }
+                this -> cp.users-and-groups 'looks up users and organisations using' {
                     technology 'JSON/HTTPS'
                 }
             }

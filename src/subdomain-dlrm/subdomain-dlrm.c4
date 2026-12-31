@@ -1,5 +1,5 @@
 model {
-    extend cp {
+    extend hmcts.cp {
         dlrm-subdomain = subdomain {
             title 'Decommissioning and Legacy Risk Mitigation (DLRM)'
             style {

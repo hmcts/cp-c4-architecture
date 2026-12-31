@@ -1,5 +1,5 @@
 model {
-    extend cp.scheduling-and-listing-subdomain {
+    extend hmcts.cp.scheduling-and-listing-subdomain {
         scheduling-and-listing-system = product {
             title 'Scheduling and Listing System'
             summary 'Allows management of court schedules, booking of hearings and the publication of listings'
@@ -22,18 +22,18 @@ model {
                 this -> court-list-publishing-service 'publishes and downloads court lists using' {
                     technology 'JSON/HTTPS'
                 }
-                this -> cp.case-management-system.progression-service 'retrieves court list data and case notes from' {
+                this -> hmcts.cp.case-management-system.progression-service 'retrieves court list data and case notes from' {
                     technology 'JSON/HTTPS'
                 }
-                this -> cp.hearing-system.hearing-service 'marks hearings as duplicates using' {
+                this -> hmcts.cp.hearing-system.hearing-service 'marks hearings as duplicates using' {
                     technology 'JSON/HTTPS'
                 }
-                this -[notify]-> cp.notification-notify 'emails judiciary and listing officers about allocation changes using'
+                this -[notify]-> hmcts.cp.notification-notify 'emails judiciary and listing officers about allocation changes using'
 
-                listing_officer -> this 'allocates hearings using'
-                legal_advisor -> this 'manages hearings in court and advises magistrates'
-                court_admin -> this 'maintains and manages court diary using'
-                court_clerk -> this 'runs court room logistics on hearing day using'
+                hmcts.listing_officer -> this 'allocates hearings using'
+                hmcts.legal_advisor -> this 'manages hearings in court and advises magistrates'
+                hmcts.court_admin -> this 'maintains and manages court diary using'
+                hmcts.court_clerk -> this 'runs court room logistics on hearing day using'
 
             }
 
@@ -53,9 +53,9 @@ model {
                 this -> court-scheduler-service 'manages court schedules and judicial itineraries using' {
                     technology 'JSON/HTTPS'
                 }
-                this -[shared]-> cp.reference-data 'maintains judiciary specialisms in'
+                this -[shared]-> hmcts.cp.reference-data 'maintains judiciary specialisms in'
 
-                listing_officer -> this 'manages court schedule using'
+                hmcts.listing_officer -> this 'manages court schedule using'
 
             }
 
@@ -71,21 +71,21 @@ model {
                 link https://github.com/hmcts/cpp-context-listing 'Repository'
 
                 this -> listing-database 'stores events and hearing entities in'
-                this -> cp.case-management-system.progression-service 'retrieves prosecution case data from' {
+                this -> hmcts.cp.case-management-system.progression-service 'retrieves prosecution case data from' {
                     technology 'JSON/HTTPS'
                 }
-                this -> cp.advocate-portal.defence-service 'looks up cases by person or organisation defendant using' {
+                this -> hmcts.cp.advocate-portal.defence-service 'looks up cases by person or organisation defendant using' {
                     technology 'JSON/HTTPS'
                 }
 
-                this -> xhibit 'sends Crown Court lists to' {
+                this -> hmcts.xhibit 'sends Crown Court lists to' {
                     technology 'XML over WebDAV via Xhibit Gateway'
                 }
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[shared]-> cp.document-generator 'generates court list PDFs using'
-                this -[shared]-> cp.reference-data 'gets reference data from'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -[mi]-> hmcts.cp.management-information-system.mi-report-data-service 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[shared]-> hmcts.cp.document-generator 'generates court list PDFs using'
+                this -[shared]-> hmcts.cp.reference-data 'gets reference data from'
 
                 command-api = component {
                     title 'Command API'
@@ -110,12 +110,12 @@ model {
                 link https://github.com/hmcts/cpp-context-listing-courtscheduler 'Repository'
 
                 this -> scsl-database
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'caches scheduling reference data in'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[shared]-> cp.reference-data 'gets reference data from'
-                rota -> this 'sends court schedules to'
-                cp.system-scheduling -[shared]-> this 'triggers overnight Rota file processing'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'caches scheduling reference data in'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[shared]-> hmcts.cp.reference-data 'gets reference data from'
+                hmcts.rota -> this 'sends court schedules to'
+                hmcts.cp.system-scheduling -[shared]-> this 'triggers overnight Rota file processing'
             }
 
             listing-database = datastore {
@@ -152,10 +152,10 @@ model {
                 }
                 link https://github.com/hmcts/service-cp-crime-scheduleandlist-courtschedule 'Repository'
 
-                hmpps-court-data-ingestion -[api-marketplace]-> this 'gets court schedules for ingestion into prison services'
-                case-readiness -[api-marketplace]-> this 'gets the latest listing for a case URN'
+                hmpps.hmpps-court-data-ingestion -[api-marketplace]-> this 'gets court schedules for ingestion into prison services'
+                hmcts.case-readiness -[api-marketplace]-> this 'gets the latest listing for a case URN'
                 track-a-case -[api-marketplace]-> this 'got court schedules (decommissioned)'
-                this -[api-marketplace]-> cp.case-urn-mapper 'resolves case URN to case ID using'
+                this -[api-marketplace]-> hmcts.cp.case-urn-mapper 'resolves case URN to case ID using'
                 this -> listing-service 'fetches hearing data from'
             }
 
@@ -172,21 +172,21 @@ model {
                 }
                 link https://github.com/hmcts/cp-court-list-publishing-service 'Repository'
 
-                this -> cath 'publishes court lists to' {
+                this -> hmcts.cath 'publishes court lists to' {
                     technology 'JSON/HTTPS via APIM Publishing Hub'
                 }
                 this -> listing-service 'retrieves court list payloads from' {
                     technology 'JSON/HTTPS'
                 }
-                this -> cp.case-management-system.progression-service 'retrieves enriched court list data from' {
+                this -> hmcts.cp.case-management-system.progression-service 'retrieves enriched court list data from' {
                     technology 'JSON/HTTPS'
                 }
                 this -> court-list-publishing-database 'records publication status in'
                 this -> court-list-publishing-blob-storage 'stores CaTH payloads and generated court list documents in'
-                this -[shared]-> cp.reference-data 'looks up courtroom and enforcement area reference data from'
-                this -[shared]-> cp.document-generator 'renders court list PDF and Word documents using'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[shared]-> hmcts.cp.reference-data 'looks up courtroom and enforcement area reference data from'
+                this -[shared]-> hmcts.cp.document-generator 'renders court list PDF and Word documents using'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             court-list-publishing-database = datastore {

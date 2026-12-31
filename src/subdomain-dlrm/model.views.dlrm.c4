@@ -1,5 +1,5 @@
 views 'DLRM / Legacy Case Migration' {
-    view legacy-case-migration-system-context of cp.legacy-case-migration-system {
+    view legacy-case-migration-system-context of hmcts.cp.legacy-case-migration-system {
         title '[System Context] Legacy Case Migration System'
         include *
         where
@@ -15,13 +15,15 @@ views 'DLRM / Legacy Case Migration' {
         // style cp.case-administration-subdomain.*, cp.scheduling-and-listing-subdomain.*, cp.opami-subdomain.*, cp.case-ingestion-subdomain.* {
         //     color secondary
         // }
+        include element.kind = external-system <-> hmcts.cp.legacy-case-migration-system
     }
 
-    view legacy-case-migration-system-container-view of cp.legacy-case-migration-system {
+    view legacy-case-migration-system-container-view of hmcts.cp.legacy-case-migration-system {
         title '[Container View] Legacy Case Migration System'
         include *
         exclude * -> *
-        include * <-> cp.legacy-case-migration-system._
-        include cp.legacy-case-migration-system._ <-> cp.legacy-case-migration-system._
+        include element.kind = external-system <-> hmcts.cp.legacy-case-migration-system._
+        include * <-> hmcts.cp.legacy-case-migration-system._
+        include hmcts.cp.legacy-case-migration-system._ <-> hmcts.cp.legacy-case-migration-system._
     }
 }

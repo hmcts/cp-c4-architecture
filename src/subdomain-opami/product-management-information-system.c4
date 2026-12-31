@@ -1,10 +1,10 @@
 model {
-    extend cp.opami-subdomain {
+    extend hmcts.cp.opami-subdomain {
         management-information-system = product {
             title 'Management Information System'
             description 'Listens to events from major services and creates a standard SQL model of CP data for operational reports and statistics'
 
-            this -> nces_recipients 'sends NCES extract emails to'
+            this -> hmcts.nces_recipients 'sends NCES extract emails to'
 
             mi-system-data-service = microservice {
                 title 'MI System Data Service'
@@ -17,7 +17,7 @@ model {
                 link https://github.com/hmcts/cpp-context-mi-systemdata 'Repository'
 
                 this -> mi-system-data-database 'reads and writes data'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             mi-system-data-database = datastore {
@@ -54,15 +54,15 @@ model {
                 link https://github.com/hmcts/cpp-context-mi-reportdata 'Repository'
 
                 this -> mi-report-data-database 'reads and writes data'
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-1 'caches reference data in'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-1 'caches reference data in'
                 this -> mi-extract-blob-storage 'uploads MI extract CSV files to'
                 this -> mi-live-report-blob-storage 'uploads Warrant and CFIX Excel reports to'
-                this -> cp.scheduling-and-listing-system.court-scheduler-service 'queries court schedule, judiciary and allocated listings data from'
-                this -[notify]-> cp.notification-notify 'sends NCES extract emails via'
-                this -[shared]-> cp.reference-data 'fetches reference data for MI extracts from'
-                this -[shared]-> cp.reference-data-offences 'fetches offence reference data for MI extracts from'
-                cp.system-scheduling -[shared]-> this 'triggers nightly MI extract'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -> hmcts.cp.scheduling-and-listing-system.court-scheduler-service 'queries court schedule, judiciary and allocated listings data from'
+                this -[notify]-> hmcts.cp.notification-notify 'sends NCES extract emails via'
+                this -[shared]-> hmcts.cp.reference-data 'fetches reference data for MI extracts from'
+                this -[shared]-> hmcts.cp.reference-data-offences 'fetches offence reference data for MI extracts from'
+                hmcts.cp.system-scheduling -[shared]-> this 'triggers nightly MI extract'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             mi-report-data-database = datastore {
@@ -103,7 +103,7 @@ model {
                 }
                 link https://github.com/hmcts/cpp-ui-opami 'Repository'
 
-                mi_user -> this 'views dashboards and reports'
+                hmcts.mi_user -> this 'views dashboards and reports'
                 this -> mi-system-data-service 'queries dashboard data from'
                 this -> mi-report-data-service 'generates and retrieves operational reports from'
                 this -> mi-live-report-blob-storage 'downloads Warrant and CFIX Excel reports from'

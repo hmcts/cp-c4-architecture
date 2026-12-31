@@ -1,49 +1,53 @@
 views 'Scheduling and Listing / Scheduling and Listing System' {
 
 
-     view scheduling-and-listing-system-context of cp.scheduling-and-listing-system {
+     view scheduling-and-listing-system-context of hmcts.cp.scheduling-and-listing-system {
         title '[System Context] Scheduling and Listing System'
         include *
             where
                 not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
-        include cp.court-hearings-subdomain._
-        include cp.case-administration-subdomain._
+        include hmcts.cp.court-hearings-subdomain._
+        include hmcts.cp.case-administration-subdomain._
         exclude * -> *
-        include * <-> cp.scheduling-and-listing-system
+        include element.kind = external-system <-> hmcts.cp.scheduling-and-listing-system
+        include * <-> hmcts.cp.scheduling-and-listing-system
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared
 
-        style cp.case-administration-subdomain.*, cp.court-hearings-subdomain.* {
+        style hmcts.cp.case-administration-subdomain.*, hmcts.cp.court-hearings-subdomain.* {
             color secondary
         }
 	}
 
 
-    view scheduling-and-listing-system-container-view of cp.scheduling-and-listing-system {
+    view scheduling-and-listing-system-container-view of hmcts.cp.scheduling-and-listing-system {
         title '[Container View] Scheduling and Listing System'
         include *
-        include cp.shared-components-subdomain._
-        include cp.court-hearings-subdomain.hearing-system.staging-darts.*
+        include hmcts.cp.shared-components-subdomain._
+        include hmcts.cp.court-hearings-subdomain.hearing-system.staging-darts.*
         exclude * -> *
-        include * <-> cp.scheduling-and-listing-system._
-        include cp.scheduling-and-listing-system._ <-> cp.scheduling-and-listing-system._
+        include element.kind = external-system <-> hmcts.cp.scheduling-and-listing-system._
+        include * <-> hmcts.cp.scheduling-and-listing-system._
+        include hmcts.cp.scheduling-and-listing-system._ <-> hmcts.cp.scheduling-and-listing-system._
         exclude * <-> *
             where kind is mi
     }
 
-    view court-scheduler-service-component-view of cp.scheduling-and-listing-system.court-scheduler-service {
+    view court-scheduler-service-component-view of hmcts.cp.scheduling-and-listing-system.court-scheduler-service {
         title '[Component View] Court Scheduler Service'
         include
             *
+        include element.kind = external-system <-> hmcts.cp.scheduling-and-listing-system.court-scheduler-service
     }
 
-    view court-schedule-service-component-view of cp.scheduling-and-listing-system.court-schedule-service {
+    view court-schedule-service-component-view of hmcts.cp.scheduling-and-listing-system.court-schedule-service {
         title '[Component View] Court Schedule AMP Service'
         include
             *
+        include element.kind = external-system <-> hmcts.cp.scheduling-and-listing-system.court-schedule-service
     }
 
-    view listing-service-component-view of cp.scheduling-and-listing-system.listing-service {
+    view listing-service-component-view of hmcts.cp.scheduling-and-listing-system.listing-service {
         title '[Component View] Listing Service'
         include
             *

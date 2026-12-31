@@ -2,7 +2,7 @@
   _type: 'element',
   tags: null,
   links: null,
-  viewOf: 'cp.opami-subdomain.management-information-system',
+  viewOf: 'hmcts.cp.opami-subdomain.management-information-system',
   _stage: 'layouted',
   sourcePath: 'src/subdomain-opami/model.views.opami.c4',
   description: null,
@@ -112,7 +112,7 @@
   },
   nodes: [
     {
-      id: 'cp.case-administration-subdomain',
+      id: 'hmcts.cp.case-administration-subdomain',
       parent: null,
       level: 0,
       children: [],
@@ -122,7 +122,7 @@
         '1ac3htj',
       ],
       title: 'Case Administration',
-      modelRef: 'cp.case-administration-subdomain',
+      modelRef: 'hmcts.cp.case-administration-subdomain',
       shape: 'rectangle',
       color: 'pale-yellow',
       style: {
@@ -146,7 +146,7 @@
       drifts: null,
     },
     {
-      id: 'cp.case-ingestion-subdomain',
+      id: 'hmcts.cp.case-ingestion-subdomain',
       parent: null,
       level: 0,
       children: [],
@@ -155,7 +155,7 @@
         'xka4z',
       ],
       title: 'Case and Material Ingestion',
-      modelRef: 'cp.case-ingestion-subdomain',
+      modelRef: 'hmcts.cp.case-ingestion-subdomain',
       shape: 'rectangle',
       color: 'pale-blue',
       style: {
@@ -179,7 +179,7 @@
       drifts: null,
     },
     {
-      id: 'cp.court-hearings-subdomain',
+      id: 'hmcts.cp.court-hearings-subdomain',
       parent: null,
       level: 0,
       children: [],
@@ -189,7 +189,7 @@
         'r0e9en',
       ],
       title: 'Court Hearings',
-      modelRef: 'cp.court-hearings-subdomain',
+      modelRef: 'hmcts.cp.court-hearings-subdomain',
       shape: 'rectangle',
       color: 'pale-purple',
       style: {
@@ -213,7 +213,7 @@
       drifts: null,
     },
     {
-      id: 'cp.scheduling-and-listing-subdomain',
+      id: 'hmcts.cp.scheduling-and-listing-subdomain',
       parent: null,
       level: 0,
       children: [],
@@ -224,7 +224,7 @@
         '17cm3xl',
       ],
       title: 'Scheduling and Listing',
-      modelRef: 'cp.scheduling-and-listing-subdomain',
+      modelRef: 'hmcts.cp.scheduling-and-listing-subdomain',
       shape: 'rectangle',
       color: 'pale-green',
       style: {
@@ -248,15 +248,15 @@
       drifts: null,
     },
     {
-      id: 'cp.shared-components-subdomain',
+      id: 'hmcts.cp.shared-components-subdomain',
       parent: null,
       level: 0,
       children: [
-        'cp.shared-components-subdomain.reference-data-system',
-        'cp.shared-components-subdomain.users-and-groups-system',
-        'cp.shared-components-subdomain.scheduling-system',
-        'cp.shared-components-subdomain.notify-system',
-        'cp.shared-components-subdomain.redis-cache-system',
+        'hmcts.cp.shared-components-subdomain.reference-data-system',
+        'hmcts.cp.shared-components-subdomain.users-and-groups-system',
+        'hmcts.cp.shared-components-subdomain.scheduling-system',
+        'hmcts.cp.shared-components-subdomain.notify-system',
+        'hmcts.cp.shared-components-subdomain.redis-cache-system',
       ],
       inEdges: [
         '1p0hxns',
@@ -272,7 +272,7 @@
         '99k1bj',
       ],
       title: 'Shared Components',
-      modelRef: 'cp.shared-components-subdomain',
+      modelRef: 'hmcts.cp.shared-components-subdomain',
       shape: 'rectangle',
       color: 'pale-grey',
       style: {
@@ -297,7 +297,7 @@
       drifts: null,
     },
     {
-      id: 'mi_user',
+      id: 'hmcts.mi_user',
       parent: null,
       level: 0,
       children: [],
@@ -306,7 +306,7 @@
         '1pc38kf',
       ],
       title: 'MI User',
-      modelRef: 'mi_user',
+      modelRef: 'hmcts.mi_user',
       shape: 'person',
       color: 'green',
       style: {
@@ -332,8 +332,8 @@
       drifts: null,
     },
     {
-      id: 'cp.shared-components-subdomain.reference-data-system',
-      parent: 'cp.shared-components-subdomain',
+      id: 'hmcts.cp.shared-components-subdomain.reference-data-system',
+      parent: 'hmcts.cp.shared-components-subdomain',
       level: 1,
       children: [],
       inEdges: [
@@ -344,7 +344,7 @@
         '2fakiw',
       ],
       title: 'Reference Data System',
-      modelRef: 'cp.shared-components-subdomain.reference-data-system',
+      modelRef: 'hmcts.cp.shared-components-subdomain.reference-data-system',
       shape: 'rectangle',
       color: 'primary',
       style: {
@@ -372,8 +372,8 @@
       drifts: null,
     },
     {
-      id: 'cp.shared-components-subdomain.users-and-groups-system',
-      parent: 'cp.shared-components-subdomain',
+      id: 'hmcts.cp.shared-components-subdomain.users-and-groups-system',
+      parent: 'hmcts.cp.shared-components-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -382,7 +382,7 @@
         'blqvej',
       ],
       title: 'Users and Groups System',
-      modelRef: 'cp.shared-components-subdomain.users-and-groups-system',
+      modelRef: 'hmcts.cp.shared-components-subdomain.users-and-groups-system',
       shape: 'rectangle',
       color: 'primary',
       style: {
@@ -410,8 +410,8 @@
       drifts: null,
     },
     {
-      id: 'cp.shared-components-subdomain.scheduling-system',
-      parent: 'cp.shared-components-subdomain',
+      id: 'hmcts.cp.shared-components-subdomain.scheduling-system',
+      parent: 'hmcts.cp.shared-components-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -419,7 +419,7 @@
         'lx3q0u',
       ],
       title: 'Scheduling System',
-      modelRef: 'cp.shared-components-subdomain.scheduling-system',
+      modelRef: 'hmcts.cp.shared-components-subdomain.scheduling-system',
       shape: 'rectangle',
       color: 'indigo',
       style: {
@@ -447,17 +447,17 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain.management-information-system',
+      id: 'hmcts.cp.opami-subdomain.management-information-system',
       parent: null,
       level: 0,
       children: [
-        'cp.opami-subdomain.management-information-system.opami-ui',
-        'cp.opami-subdomain.management-information-system.mi-system-data-service',
-        'cp.opami-subdomain.management-information-system.mi-report-data-service',
-        'cp.opami-subdomain.management-information-system.mi-system-data-database',
-        'cp.opami-subdomain.management-information-system.mi-report-data-database',
-        'cp.opami-subdomain.management-information-system.mi-live-report-blob-storage',
-        'cp.opami-subdomain.management-information-system.mi-extract-blob-storage',
+        'hmcts.cp.opami-subdomain.management-information-system.opami-ui',
+        'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-service',
+        'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
+        'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-database',
+        'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-database',
+        'hmcts.cp.opami-subdomain.management-information-system.mi-live-report-blob-storage',
+        'hmcts.cp.opami-subdomain.management-information-system.mi-extract-blob-storage',
       ],
       inEdges: [
         '1fkclq4',
@@ -483,7 +483,7 @@
         '101obcm',
       ],
       title: 'Management Information System',
-      modelRef: 'cp.opami-subdomain.management-information-system',
+      modelRef: 'hmcts.cp.opami-subdomain.management-information-system',
       shape: 'rectangle',
       color: 'primary',
       style: {
@@ -512,8 +512,8 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain.management-information-system.opami-ui',
-      parent: 'cp.opami-subdomain.management-information-system',
+      id: 'hmcts.cp.opami-subdomain.management-information-system.opami-ui',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
       level: 1,
       children: [],
       inEdges: [
@@ -525,7 +525,7 @@
         '1m8np0n',
       ],
       title: 'OPAMI UI',
-      modelRef: 'cp.opami-subdomain.management-information-system.opami-ui',
+      modelRef: 'hmcts.cp.opami-subdomain.management-information-system.opami-ui',
       shape: 'browser',
       color: 'primary',
       icon: 'tech:angular',
@@ -559,8 +559,8 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain.management-information-system.mi-system-data-service',
-      parent: 'cp.opami-subdomain.management-information-system',
+      id: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-service',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
       level: 1,
       children: [],
       inEdges: [
@@ -575,7 +575,7 @@
         '1bfxmwi',
       ],
       title: 'MI System Data Service',
-      modelRef: 'cp.opami-subdomain.management-information-system.mi-system-data-service',
+      modelRef: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-service',
       shape: 'rectangle',
       color: 'primary',
       icon: 'file://./icons/java-ee.svg',
@@ -613,8 +613,8 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
-      parent: 'cp.opami-subdomain.management-information-system',
+      id: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
       level: 1,
       children: [],
       inEdges: [
@@ -638,7 +638,7 @@
         'le6fry',
       ],
       title: 'MI Report Data Service',
-      modelRef: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
+      modelRef: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
       shape: 'rectangle',
       color: 'primary',
       icon: 'file://./icons/java-ee.svg',
@@ -676,8 +676,8 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain.management-information-system.mi-system-data-database',
-      parent: 'cp.opami-subdomain.management-information-system',
+      id: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-database',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
       level: 1,
       children: [],
       inEdges: [
@@ -685,7 +685,7 @@
       ],
       outEdges: [],
       title: 'MI System Data Database',
-      modelRef: 'cp.opami-subdomain.management-information-system.mi-system-data-database',
+      modelRef: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-database',
       shape: 'storage',
       color: 'primary',
       icon: 'tech:postgresql',
@@ -713,7 +713,7 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain.audit-system',
+      id: 'hmcts.cp.opami-subdomain.audit-system',
       parent: null,
       level: 0,
       children: [],
@@ -723,7 +723,7 @@
       ],
       outEdges: [],
       title: 'Audit System',
-      modelRef: 'cp.opami-subdomain.audit-system',
+      modelRef: 'hmcts.cp.opami-subdomain.audit-system',
       shape: 'rectangle',
       color: 'primary',
       style: {
@@ -751,8 +751,8 @@
       drifts: null,
     },
     {
-      id: 'cp.shared-components-subdomain.notify-system',
-      parent: 'cp.shared-components-subdomain',
+      id: 'hmcts.cp.shared-components-subdomain.notify-system',
+      parent: 'hmcts.cp.shared-components-subdomain',
       level: 1,
       children: [],
       inEdges: [
@@ -762,7 +762,7 @@
         '99k1bj',
       ],
       title: 'Notify System',
-      modelRef: 'cp.shared-components-subdomain.notify-system',
+      modelRef: 'hmcts.cp.shared-components-subdomain.notify-system',
       shape: 'rectangle',
       color: 'indigo',
       style: {
@@ -790,8 +790,8 @@
       drifts: null,
     },
     {
-      id: 'cp.shared-components-subdomain.redis-cache-system',
-      parent: 'cp.shared-components-subdomain',
+      id: 'hmcts.cp.shared-components-subdomain.redis-cache-system',
+      parent: 'hmcts.cp.shared-components-subdomain',
       level: 1,
       children: [],
       inEdges: [
@@ -799,7 +799,7 @@
       ],
       outEdges: [],
       title: 'Redis Cache',
-      modelRef: 'cp.shared-components-subdomain.redis-cache-system',
+      modelRef: 'hmcts.cp.shared-components-subdomain.redis-cache-system',
       shape: 'rectangle',
       color: 'indigo',
       style: {
@@ -827,8 +827,8 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain.management-information-system.mi-report-data-database',
-      parent: 'cp.opami-subdomain.management-information-system',
+      id: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-database',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
       level: 1,
       children: [],
       inEdges: [
@@ -836,7 +836,7 @@
       ],
       outEdges: [],
       title: 'MI Report Data Database',
-      modelRef: 'cp.opami-subdomain.management-information-system.mi-report-data-database',
+      modelRef: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-database',
       shape: 'storage',
       color: 'primary',
       icon: 'tech:postgresql',
@@ -864,8 +864,8 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain.management-information-system.mi-live-report-blob-storage',
-      parent: 'cp.opami-subdomain.management-information-system',
+      id: 'hmcts.cp.opami-subdomain.management-information-system.mi-live-report-blob-storage',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
       level: 1,
       children: [],
       inEdges: [
@@ -874,7 +874,7 @@
       ],
       outEdges: [],
       title: 'MI Live Report Blob Storage',
-      modelRef: 'cp.opami-subdomain.management-information-system.mi-live-report-blob-storage',
+      modelRef: 'hmcts.cp.opami-subdomain.management-information-system.mi-live-report-blob-storage',
       shape: 'storage',
       color: 'primary',
       icon: 'tech:azure',
@@ -902,8 +902,8 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain.management-information-system.mi-extract-blob-storage',
-      parent: 'cp.opami-subdomain.management-information-system',
+      id: 'hmcts.cp.opami-subdomain.management-information-system.mi-extract-blob-storage',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
       level: 1,
       children: [],
       inEdges: [
@@ -913,7 +913,7 @@
         'and8dj',
       ],
       title: 'MI Extract Blob Storage',
-      modelRef: 'cp.opami-subdomain.management-information-system.mi-extract-blob-storage',
+      modelRef: 'hmcts.cp.opami-subdomain.management-information-system.mi-extract-blob-storage',
       shape: 'storage',
       color: 'primary',
       icon: 'tech:azure',
@@ -941,7 +941,7 @@
       drifts: null,
     },
     {
-      id: 'nces_recipients',
+      id: 'hmcts.nces_recipients',
       parent: null,
       level: 0,
       children: [],
@@ -950,7 +950,7 @@
       ],
       outEdges: [],
       title: 'NCES Recipients',
-      modelRef: 'nces_recipients',
+      modelRef: 'hmcts.nces_recipients',
       shape: 'person',
       color: 'green',
       style: {
@@ -1016,8 +1016,8 @@
     {
       id: 'hzunsq',
       parent: null,
-      source: 'cp.opami-subdomain.management-information-system.mi-system-data-service',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-service',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         'hv2ud8',
@@ -1057,8 +1057,8 @@
     {
       id: '14ikgs1',
       parent: null,
-      source: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         '1m7sh7h',
@@ -1098,8 +1098,8 @@
     {
       id: '1fkclq4',
       parent: null,
-      source: 'cp.case-administration-subdomain',
-      target: 'cp.opami-subdomain.management-information-system.mi-system-data-service',
+      source: 'hmcts.cp.case-administration-subdomain',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-service',
       label: 'sends data to',
       relations: [
         '1jan5qa',
@@ -1161,8 +1161,8 @@
     {
       id: '1ac3htj',
       parent: null,
-      source: 'cp.case-administration-subdomain',
-      target: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
+      source: 'hmcts.cp.case-administration-subdomain',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
       label: '[...]',
       relations: [
         '1uruwu7',
@@ -1265,8 +1265,8 @@
     {
       id: 'xka4z',
       parent: null,
-      source: 'cp.case-ingestion-subdomain',
-      target: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
+      source: 'hmcts.cp.case-ingestion-subdomain',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
       label: 'sends data to',
       relations: [
         'plrsaj',
@@ -1340,8 +1340,8 @@
     {
       id: '1x9pevo',
       parent: null,
-      source: 'cp.court-hearings-subdomain',
-      target: 'cp.opami-subdomain.management-information-system.mi-system-data-service',
+      source: 'hmcts.cp.court-hearings-subdomain',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-service',
       label: 'sends data to',
       relations: [
         'pbj6n1',
@@ -1402,8 +1402,8 @@
     {
       id: 'r0e9en',
       parent: null,
-      source: 'cp.court-hearings-subdomain',
-      target: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
+      source: 'hmcts.cp.court-hearings-subdomain',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
       label: 'sends data to',
       relations: [
         '1e5sd43',
@@ -1490,8 +1490,8 @@
     {
       id: '17cm3xl',
       parent: null,
-      source: 'cp.scheduling-and-listing-subdomain',
-      target: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
+      source: 'hmcts.cp.scheduling-and-listing-subdomain',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
       label: 'sends data to',
       relations: [
         '67o0nm',
@@ -1564,8 +1564,8 @@
     {
       id: '1cdjwo9',
       parent: null,
-      source: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
-      target: 'cp.scheduling-and-listing-subdomain',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
+      target: 'hmcts.cp.scheduling-and-listing-subdomain',
       label: 'queries court schedule, judiciary and \nallocated listings data from',
       relations: [
         '1xggr93',
@@ -1637,7 +1637,7 @@
     {
       id: 'and8dj',
       parent: null,
-      source: 'cp.opami-subdomain.management-information-system.mi-extract-blob-storage',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.mi-extract-blob-storage',
       target: 'sdp',
       label: 'provides MI extract files to',
       relations: [
@@ -1677,8 +1677,8 @@
     {
       id: '6fs3fn',
       parent: null,
-      source: 'cp.shared-components-subdomain.reference-data-system',
-      target: 'cp.opami-subdomain.management-information-system.mi-system-data-service',
+      source: 'hmcts.cp.shared-components-subdomain.reference-data-system',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-service',
       label: 'sends data to',
       relations: [
         '1qyh84z',
@@ -1775,8 +1775,8 @@
     {
       id: '2fakiw',
       parent: null,
-      source: 'cp.shared-components-subdomain.reference-data-system',
-      target: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
+      source: 'hmcts.cp.shared-components-subdomain.reference-data-system',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
       label: 'sends data to',
       relations: [
         '1pm75tr',
@@ -1861,8 +1861,8 @@
     {
       id: '1p0hxns',
       parent: null,
-      source: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
-      target: 'cp.shared-components-subdomain.reference-data-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
+      target: 'hmcts.cp.shared-components-subdomain.reference-data-system',
       label: '[...]',
       relations: [
         'zj3ro8',
@@ -1936,8 +1936,8 @@
     {
       id: '1afrt68',
       parent: null,
-      source: 'cp.shared-components-subdomain.users-and-groups-system',
-      target: 'cp.opami-subdomain.management-information-system.mi-system-data-service',
+      source: 'hmcts.cp.shared-components-subdomain.users-and-groups-system',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-service',
       label: 'sends data to',
       relations: [
         'nbtchq',
@@ -2034,8 +2034,8 @@
     {
       id: 'blqvej',
       parent: null,
-      source: 'cp.shared-components-subdomain.users-and-groups-system',
-      target: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
+      source: 'hmcts.cp.shared-components-subdomain.users-and-groups-system',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
       label: 'sends data to',
       relations: [
         '1tqvv3o',
@@ -2120,8 +2120,8 @@
     {
       id: 'lx3q0u',
       parent: null,
-      source: 'cp.shared-components-subdomain.scheduling-system',
-      target: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
+      source: 'hmcts.cp.shared-components-subdomain.scheduling-system',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
       label: 'triggers nightly MI extract',
       relations: [
         '1m9csam',
@@ -2198,8 +2198,8 @@
     {
       id: 'y4ov7h',
       parent: null,
-      source: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
-      target: 'cp.shared-components-subdomain.notify-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
+      target: 'hmcts.cp.shared-components-subdomain.notify-system',
       label: 'sends NCES extract emails via',
       relations: [
         '1mm6ye3',
@@ -2272,8 +2272,8 @@
     {
       id: '101obcm',
       parent: null,
-      source: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
-      target: 'cp.shared-components-subdomain.redis-cache-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
+      target: 'hmcts.cp.shared-components-subdomain.redis-cache-system',
       label: 'caches reference data in',
       relations: [
         '118zdan',
@@ -2313,8 +2313,8 @@
     {
       id: '1pc38kf',
       parent: null,
-      source: 'mi_user',
-      target: 'cp.opami-subdomain.management-information-system.opami-ui',
+      source: 'hmcts.mi_user',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.opami-ui',
       label: 'views dashboards and reports',
       relations: [
         '1xa77cl',
@@ -2352,9 +2352,9 @@
     },
     {
       id: '1bfxmwi',
-      parent: 'cp.opami-subdomain.management-information-system',
-      source: 'cp.opami-subdomain.management-information-system.mi-system-data-service',
-      target: 'cp.opami-subdomain.management-information-system.mi-system-data-database',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-service',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-database',
       label: 'reads and writes data',
       relations: [
         '1ooax3y',
@@ -2413,9 +2413,9 @@
     },
     {
       id: 'daof34',
-      parent: 'cp.opami-subdomain.management-information-system',
-      source: 'cp.opami-subdomain.management-information-system.opami-ui',
-      target: 'cp.opami-subdomain.management-information-system.mi-system-data-service',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.opami-ui',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-system-data-service',
       label: 'queries dashboard data from',
       relations: [
         '1fiyix7',
@@ -2474,9 +2474,9 @@
     },
     {
       id: '73slf6',
-      parent: 'cp.opami-subdomain.management-information-system',
-      source: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
-      target: 'cp.opami-subdomain.management-information-system.mi-report-data-database',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-database',
       label: 'reads and writes data',
       relations: [
         '1ay5q58',
@@ -2519,9 +2519,9 @@
     },
     {
       id: 'qh3jmu',
-      parent: 'cp.opami-subdomain.management-information-system',
-      source: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
-      target: 'cp.opami-subdomain.management-information-system.mi-live-report-blob-storage',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-live-report-blob-storage',
       label: 'uploads Warrant and CFIX Excel reports \nto',
       relations: [
         '1l6cbjf',
@@ -2560,9 +2560,9 @@
     },
     {
       id: 'le6fry',
-      parent: 'cp.opami-subdomain.management-information-system',
-      source: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
-      target: 'cp.opami-subdomain.management-information-system.mi-extract-blob-storage',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-extract-blob-storage',
       label: 'uploads MI extract CSV files to',
       relations: [
         '9wxlte',
@@ -2621,9 +2621,9 @@
     },
     {
       id: 'jhdtgr',
-      parent: 'cp.opami-subdomain.management-information-system',
-      source: 'cp.opami-subdomain.management-information-system.opami-ui',
-      target: 'cp.opami-subdomain.management-information-system.mi-report-data-service',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.opami-ui',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-report-data-service',
       label: 'generates and retrieves operational \nreports from',
       relations: [
         'oyfls3',
@@ -2682,9 +2682,9 @@
     },
     {
       id: '1m8np0n',
-      parent: 'cp.opami-subdomain.management-information-system',
-      source: 'cp.opami-subdomain.management-information-system.opami-ui',
-      target: 'cp.opami-subdomain.management-information-system.mi-live-report-blob-storage',
+      parent: 'hmcts.cp.opami-subdomain.management-information-system',
+      source: 'hmcts.cp.opami-subdomain.management-information-system.opami-ui',
+      target: 'hmcts.cp.opami-subdomain.management-information-system.mi-live-report-blob-storage',
       label: 'downloads Warrant and CFIX Excel reports \nfrom',
       relations: [
         '1vp2wxa',
@@ -2724,8 +2724,8 @@
     {
       id: '99k1bj',
       parent: null,
-      source: 'cp.shared-components-subdomain.notify-system',
-      target: 'nces_recipients',
+      source: 'hmcts.cp.shared-components-subdomain.notify-system',
+      target: 'hmcts.nces_recipients',
       label: 'sends NCES extract emails to',
       relations: [
         '119m1nl',

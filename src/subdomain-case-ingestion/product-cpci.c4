@@ -1,5 +1,5 @@
 model {
-    extend cp.case-ingestion-subdomain {
+    extend hmcts.cp.case-ingestion-subdomain {
         cpci = product {
             title 'Common Platform Civil Interface (CPCI)'
             description 'The civil-case ingestion path for Common Platform — used for cases flagged `isCivil=true` that carry non-criminal offence codes rather than criminal offences. Currently accepts civil charge and summons prosecutions from non-police civil prosecuting authorities (local authorities, regulatory bodies, and similar) via APIM, keyed by CJS Organisation Unit code. Complementary to CPPI (which handles criminal Non-Police Prosecutor cases), not a replacement for it. A future Enforcement Integration project (CCT-1222) plans to add a dedicated enforcement submission flow for Libra-Gob — this is currently in design/planning and not yet implemented.'
@@ -40,10 +40,10 @@ Note: the planned Enforcement Integration (CCT-1222) will add a dedicated civil 
                 link https://github.com/hmcts/cpp-context-staging-prosecutors-civil 'Repository'
 
                 this -> staging-prosecutors-civil-database
-                this -> cp.case-management-system.prosecution-case-file-service 'sends civil single and group case-creation commands to, and subscribes to submission outcome events from'
-                this -> cp.id-mapper-system.system-id-mapper 'resolves civil prosecutor URNs to Common Platform case identifiers using'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -> hmcts.cp.case-management-system.prosecution-case-file-service 'sends civil single and group case-creation commands to, and subscribes to submission outcome events from'
+                this -> hmcts.cp.id-mapper-system.system-id-mapper 'resolves civil prosecutor URNs to Common Platform case identifiers using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
 
                 non-police-prosecutors -> this 'submits civil charge and summons prosecutions to'
             }

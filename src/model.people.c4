@@ -1,15 +1,21 @@
 model {
     defendant = actor "Defendant" "The person charged with one or more offences"
-    judge_or_magestrate = actor "Judge or magistrate" "Precides over court hearing"
-    recorder = actor "Recorder" "Records hearing"
-    listing_officer = actor "Listing Officer" "Manages the court's daily schedule and ensures cases are heard efficiently" {
-        
+
+    judiciary = organisation 'Courts and Tribunals Judiciary' {
+        summary 'Judges and magistrates in England and Wales. Independent of HMCTS'
+
+        judge_or_magestrate = actor "Judge or magistrate" "Presides over court hearing"
     }
-    court_clerk = actor "Court Clerk" "Organises physical and electronic case files, ensuring all documents are readily accessible when needed"
-    legal_advisor = actor "Legal Advisor" "Manages hearings in court and advises magistrates"
-    court_admin = actor "Court Administrator" "Manages court operations"
-    ctsc_staff = actor "CTSC Staff" "Courts and Tribunals Service Centre staff"
-    ctsc_manager = actor "CTSC Manager" "Courts and Tribunals Service Centre Manager"
-    mi_user = actor "MI User" "Users of the operational management information dashboards and reports"
-    nces_recipients = actor "NCES Recipients" "Recipients of the NCES MI extract emails"
+
+    extend hmcts {
+        listing_officer = actor "Listing Officer" "Manages the court's daily schedule and ensures cases are heard efficiently"
+        court_clerk = actor "Court Clerk" "Organises physical and electronic case files, ensuring all documents are readily accessible when needed"
+        legal_advisor = actor "Legal Advisor" "Manages hearings in court and advises magistrates"
+        court_admin = actor "Court Administrator" "Manages court operations"
+        ctsc_staff = actor "CTSC Staff" "Courts and Tribunals Service Centre staff"
+        ctsc_manager = actor "CTSC Manager" "Courts and Tribunals Service Centre Manager"
+        nces_recipients = actor "NCES Recipients" "Recipients of the NCES MI extract emails"
+        recorder = actor "Recorder" "Records hearing"
+        mi_user = actor "MI User" "Users of the operational management information dashboards and reports"
+    }
 }

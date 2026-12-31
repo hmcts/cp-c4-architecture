@@ -1,5 +1,5 @@
 model {
-    extend cp.case-ingestion-subdomain {
+    extend hmcts.cp.case-ingestion-subdomain {
         cppi = product {
             title 'Common Platform Prosecutor Interface (CPPI)'
             description 'The Non-Police Prosecutor (NPP) API for ingesting Crown Court, summons, charge, requisition and Single Justice Procedure prosecutions into Common Platform. CPPI is the automated route used by NPPs with their own case management systems (e.g. Transport for London, TV Licensing, DVLA, among others); NPPs without API capability use the Manual Case Create (MCC) route via the Prosecutor UI instead.'
@@ -37,19 +37,19 @@ Note: the API also carries a set of legacy CPS-oriented serve and material endpo
                 link https://github.com/hmcts/cpp-context-staging-prosecutors 'Repository'
 
                 this -> staging-prosecutors-database
-                this -> cp.case-management-system.prosecution-case-file-service 'sends initiate prosecution commands to, and subscribes to case outcome events from'
-                this -> cp.reference-data-system.reference-data 'looks up application types and public holidays from'
-                this -> cp.id-mapper-system.system-id-mapper 'resolves NPP URNs to Common Platform case identifiers using'
-                this -[notify]-> cp.notification-notify 'sends POCA document validation-failure emails to the submitting prosecutor via'
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.case-management-system.prosecution-case-file-service 'sends initiate prosecution commands to, and subscribes to case outcome events from'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up application types and public holidays from'
+                this -> hmcts.cp.id-mapper-system.system-id-mapper 'resolves NPP URNs to Common Platform case identifiers using'
+                this -[notify]-> hmcts.cp.notification-notify 'sends POCA document validation-failure emails to the submitting prosecutor via'
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'stores NPP prosecution documents in'
                     description 'Extracts and stores binary prosecution documents (evidence, witness statements) from multipart uploads via the embedded File Service library'
                 }
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
 
                 non-police-prosecutors -> this 'submits Crown Court, summons, charge, requisition and SJP prosecutions to, uploads case materials to, and retrieves case results from'
-                cp.notification-notify -> this 'forwards received POCA application emails to, for ingestion as court applications'
+                hmcts.cp.notification-notify -> this 'forwards received POCA application emails to, for ingestion as court applications'
             }
 
             staging-prosecutors-database = datastore {

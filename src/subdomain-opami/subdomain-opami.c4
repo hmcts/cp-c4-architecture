@@ -1,5 +1,5 @@
 model {
-    extend cp {
+    extend hmcts.cp {
         opami-subdomain = subdomain {
             title 'Operational and Management Information'
             style {

@@ -1,5 +1,5 @@
 model {
-    extend cp {
+    extend hmcts.cp {
         case-ingestion-subdomain = subdomain {
             title 'Case and Material Ingestion'
             style {

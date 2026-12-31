@@ -1,5 +1,5 @@
 model {
-    extend cp.court-hearings-subdomain {
+    extend hmcts.cp.court-hearings-subdomain {
         results-distribution-system = product {
             title 'Results Distribution System'
             description 'Distributes case outcomes: shares hearing results with criminal justice partners, produces notices and orders for defendants and others they affect, and manages email notification subscriptions for third-party organisations monitoring court events'
@@ -25,12 +25,12 @@ Access is limited to Prison, Probation, Police, Victims & Witness Care, Youth Of
                 }
                 link https://github.com/hmcts/cpp-ui-results 'Repository'
 
-                court_clerk -> this 'views shared hearing results using'
+                hmcts.court_clerk -> this 'views shared hearing results using'
 
                 this -> results-service 'retrieves hearing results summaries and defendant result details from'
-                this -> cp.case-management-system.progression-service 'lists and downloads a defendant\'s court documents (NOWs) from'
-                this -> cp.reference-data-system.reference-data 'looks up organisation units from'
-                this -[auth]-> cp.users-and-groups 'validates user permissions using'
+                this -> hmcts.cp.case-management-system.progression-service 'lists and downloads a defendant\'s court documents (NOWs) from'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up organisation units from'
+                this -[auth]-> hmcts.cp.users-and-groups 'validates user permissions using'
             }
 
             results-service = microservice {
@@ -54,12 +54,12 @@ Manages hearing results and coordinates their distribution to criminal justice p
                 link https://github.com/hmcts/cpp-context-results 'Repository'
 
                 this -> results-database
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'stores result notification files'
                     description 'Stores NCES enforcement notification payloads for PDF generation, email notification template payloads, and informant register CSVs for distribution to prosecution authorities'
                 }
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'caches hearing results for Azure Functions in'
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'caches hearing results for Azure Functions in'
+                this -[mi]-> hmcts.cp.management-information-system.mi-report-data-service 'sends data to'
                 this -> laa-result-functions 'sends results to'
                 this -> nows-result-functions 'sends results to'
                 this -> probation-result-functions 'sends results to'
@@ -68,13 +68,13 @@ Manages hearing results and coordinates their distribution to criminal justice p
                 this -> prison-court-record-result-functions 'sends results to'
                 this -> informant-register-result-functions 'sends results to'
                 this -> sjp-result-functions 'sends results to'
-                this -> cp.case-management-system.progression-service 'looks up group case member defendants from'
-                this -> cp.case-management-system.progression-service {
+                this -> hmcts.cp.case-management-system.progression-service 'looks up group case member defendants from'
+                this -> hmcts.cp.case-management-system.progression-service {
                     title 'enriches resulted hearings with court application results from'
                     description 'Court application outcomes (e.g. appeals, breaches) may have been finalised at an earlier hearing and are retained only by Progression; the Results Service adds them to the resulted hearing so downstream distribution and registers reflect the full set of results'
                 }
-                this -[notify]-> cp.notification-notify 'sends informant register CSV emails to prosecution authorities via'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[notify]-> hmcts.cp.notification-notify 'sends informant register CSV emails to prosecution authorities via'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
 
             }
 
@@ -106,12 +106,12 @@ Triggered by hearing resulted events and also exposes query APIs that LAA calls 
                 }
                 link https://github.com/hmcts/cpp-context-azure-legalaidagency 'Repository'
 
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
                 this -> results-service 'queries hearing details on cache miss from'
-                this -> cp.case-administration-subdomain.case-management-system.unified-search-query-service 'checks for LAA references on prosecution cases and court applications using'
-                this -> cp.case-administration-subdomain.case-management-system.progression-service 'queries court application LAA references from'
-                this -> cp.court-hearings-subdomain.hearing-system.hearing-service 'queries hearing event logs from'
-                this -> laa 'sends filtered hearing results to'
+                this -> hmcts.cp.case-administration-subdomain.case-management-system.unified-search-query-service 'checks for LAA references on prosecution cases and court applications using'
+                this -> hmcts.cp.case-administration-subdomain.case-management-system.progression-service 'queries court application LAA references from'
+                this -> hmcts.cp.court-hearings-subdomain.hearing-system.hearing-service 'queries hearing event logs from'
+                this -> laa.court-data-adaptor 'sends filtered hearing results to'
             }
             
             nows-result-functions = functions {
@@ -135,18 +135,18 @@ For complex hearings, intermediate payloads between orchestrator steps are store
                 }
                 link https://github.com/hmcts/cpp-context-azure-legalaidagency 'Repository'
 
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
                 this -> results-service {
                     title 'queries hearing details, writes NCES tracking records, and queries defendant accounts from'
                     description 'Cache miss fallback for hearing details. Writes NCES tracking records for defendants with financial or reportable results. Queries Libra GoB account information for defendants with deemed-served amendment results.'
                 }
-                this -> cp.reference-data-system.reference-data {
+                this -> hmcts.cp.reference-data-system.reference-data {
                     title 'looks up NOW metadata, subscriptions, and enforcement areas from'
                     description 'Retrieves NOW definitions (which results trigger which documents), NOW and EDT subscription rules (who receives which documents), organisation units, major creditors, and enforcement areas (by court LJA code and defendant postcode)'
                 }
-                this -> cp.users-and-groups-system.users-and-groups 'checks Hearing NOWs feature toggle in'
+                this -> hmcts.cp.users-and-groups-system.users-and-groups 'checks Hearing NOWs feature toggle in'
                 this -> hearing-nows-service 'submits NOW document requests to'
-                this -> cp.case-administration-subdomain.progression-service 'submits NOW document requests to (legacy path)'
+                this -> hmcts.cp.case-administration-subdomain.progression-service 'submits NOW document requests to (legacy path)'
                 this -> staging-enforcement-service 'submits financial enforcement requests to'
             }
 
@@ -161,10 +161,10 @@ For complex hearings, intermediate payloads between orchestrator steps are store
                 }
                 link https://github.com/hmcts/cpp-context-azure-legalaidagency 'Repository'
 
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
                 this -> results-service 'queries hearing details on cache miss from'
-                this -> cp.users-and-groups-system.users-and-groups 'checks youth filter feature toggle in'
-                this -> hmpps 'sends filtered hearing results to'
+                this -> hmcts.cp.users-and-groups-system.users-and-groups 'checks youth filter feature toggle in'
+                this -> hmpps.court-hearing-event-receiver 'sends filtered hearing results to'
                 this -> vep 'sends police-case hearing results to'
             }
             
@@ -179,9 +179,9 @@ For complex hearings, intermediate payloads between orchestrator steps are store
                 }
                 link https://github.com/hmcts/cpp-context-azure-legalaidagency 'Repository'
 
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
                 this -> results-service 'queries hearing details on cache miss from'
-                this -> cp.case-administration-subdomain.application-court-orders-service 'reads existing court orders from and writes create, remove, update, and reset operations to'
+                this -> hmcts.cp.case-administration-subdomain.application-court-orders-service 'reads existing court orders from and writes create, remove, update, and reset operations to'
             }
             
             court-register-result-functions = functions {
@@ -195,10 +195,10 @@ For complex hearings, intermediate payloads between orchestrator steps are store
                 }
                 link https://github.com/hmcts/cpp-context-azure-legalaidagency 'Repository'
 
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
                 this -> results-service 'queries hearing details on cache miss from'
-                this -> cp.reference-data-system.reference-data 'looks up NOW subscription metadata from'
-                this -> cp.case-administration-subdomain.progression-service 'submits youth court register entries to'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up NOW subscription metadata from'
+                this -> hmcts.cp.case-administration-subdomain.progression-service 'submits youth court register entries to'
             }
             
             prison-court-record-result-functions = functions {
@@ -212,10 +212,10 @@ For complex hearings, intermediate payloads between orchestrator steps are store
                 }
                 link https://github.com/hmcts/cpp-context-azure-legalaidagency 'Repository'
 
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
                 this -> results-service 'queries hearing details on cache miss from'
-                this -> cp.reference-data-system.reference-data 'looks up NOW subscription rules and prison/custody suite details from'
-                this -> cp.case-administration-subdomain.progression-service 'submits per-defendant prison court registers to'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up NOW subscription rules and prison/custody suite details from'
+                this -> hmcts.cp.case-administration-subdomain.progression-service 'submits per-defendant prison court registers to'
             }
 
             pcr-service = microservice {
@@ -239,11 +239,11 @@ Triggered per resulted hearing via a service-owned Service Bus queue (`pcr.heari
                 results-service -> this 'notifies of resulted hearings via' {
                     technology 'Azure Event Grid routed to a Service Bus queue'
                 }
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
                 this -> results-service 'queries hearing details on cache miss from'
-                this -> cp.reference-data-system.reference-data 'looks up result definitions from'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up result definitions from'
                 this -> pcr-database 'stores immutable PCR version rows in'
-                hmpps-court-data-ingestion -[api-marketplace]-> this 'retrieves structured PCR data from'
+                hmpps.hmpps-court-data-ingestion -[api-marketplace]-> this 'retrieves structured PCR data from'
             }
 
             pcr-database = datastore {
@@ -269,13 +269,13 @@ Triggered per resulted hearing via a service-owned Service Bus queue (`pcr.heari
                 }
                 link https://github.com/hmcts/service-cp-crime-hearing-results-document-subscription 'Repository'
 
-                cp.case-management-system.progression-service -> this 'notifies of generated Prison Court Register and NOWs documents'
+                hmcts.cp.case-management-system.progression-service -> this 'notifies of generated Prison Court Register and NOWs documents'
                 hearing-nows-service -> this 'notifies of generated NOWs documents'
-                this -> cp.case-management-system.material-service 'fetches result documents from'
+                this -> hmcts.cp.case-management-system.material-service 'fetches result documents from'
                 this -> document-subscription-database 'stores subscriber registrations and document records in'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                hmpps-court-data-ingestion -[api-marketplace]-> this 'manages hearing result document subscriptions using'
-                this -> hmpps-court-data-ingestion 'delivers hearing result document notifications to (subscriber callback URL)'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                hmpps.hmpps-court-data-ingestion -[api-marketplace]-> this 'manages hearing result document subscriptions using'
+                this -> hmpps.hmpps-court-data-ingestion 'delivers hearing result document notifications to (subscriber callback URL)'
             }
 
             document-subscription-database = datastore {
@@ -298,9 +298,9 @@ Triggered per resulted hearing via a service-owned Service Bus queue (`pcr.heari
                 }
                 link https://github.com/hmcts/cpp-context-azure-legalaidagency 'Repository'
 
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
                 this -> results-service 'queries hearing details on cache miss from'
-                this -> cp.reference-data-system.reference-data 'looks up NOW subscription metadata from'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up NOW subscription metadata from'
                 this -> results-service 'submits informant register entries to'
             }
 
@@ -329,18 +329,18 @@ For reshared results, only amended financial results are reprocessed for enforce
                 }
                 link https://github.com/hmcts/cpp-context-azure-legalaidagency 'Repository'
 
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'reads cached hearing results from'
                 this -> results-service {
                     title 'queries hearing details, writes NCES tracking records, and submits informant registers to'
                     description 'Cache miss fallback for hearing details. Writes NCES tracking records for defendants with financial or reportable results. Submits informant register entries grouped by prosecution authority for CSV generation and distribution.'
                 }
-                this -> cp.reference-data-system.reference-data {
+                this -> hmcts.cp.reference-data-system.reference-data {
                     title 'looks up enforcement areas, organisation units, major creditors, and NOW subscriptions from'
                     description 'Retrieves organisation units by court centre, enforcement areas by court LJA code and defendant postcode, major creditors for financial enforcement enrichment, and NOW subscription rules for informant register recipient matching'
                 }
-                this -> cp.case-administration-subdomain.case-management-system.sjp-service 'sends financial imposition correlation IDs to'
+                this -> hmcts.cp.case-administration-subdomain.case-management-system.sjp-service 'sends financial imposition correlation IDs to'
                 this -> staging-enforcement-service 'submits financial enforcement requests to'
-                this -> cp.case-administration-subdomain.application-court-orders-service 'reads existing court orders from and writes create, remove, update, and reset operations to'
+                this -> hmcts.cp.case-administration-subdomain.application-court-orders-service 'reads existing court orders from and writes create, remove, update, and reset operations to'
             }
 
             subscriptions-ui = user-interface {
@@ -418,13 +418,13 @@ When a court clerk shares hearing results, the service automatically evaluates a
                 link https://github.com/hmcts/cpp-context-subscriptions 'Repository'
 
                 this -> subscriptions-database
-                this -> cp.users-and-groups-system.users-and-groups 'fetches logged-in user details from'
-                this -> cp.hearing-system.hearing-service 'retrieves hearing details from'
-                this -> cp.case-management-system.material-service 'generates document download URLs using'
-                this -> cp.id-mapper-system.system-id-mapper 'maps internal and external identifiers using'
-                this -[notify]-> cp.notification-notify 'sends email notifications using'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -> hmcts.cp.users-and-groups-system.users-and-groups 'fetches logged-in user details from'
+                this -> hmcts.cp.hearing-system.hearing-service 'retrieves hearing details from'
+                this -> hmcts.cp.case-management-system.material-service 'generates document download URLs using'
+                this -> hmcts.cp.id-mapper-system.system-id-mapper 'maps internal and external identifiers using'
+                this -[notify]-> hmcts.cp.notification-notify 'sends email notifications using'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             subscriptions-database = datastore {
@@ -464,20 +464,20 @@ Receives financial enforcement requests from the NOWs and SJP Result Functions a
                 link https://github.com/hmcts/cpp-context-staging-enforcement 'Repository'
 
                 this -> staging-enforcement-database
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'caches Libra GoB outstanding fines query responses in'
-                this -> cp.reference-data-system.reference-data 'looks up enforcement areas, organisation units, and prosecutors from'
-                this -> cp.case-administration-subdomain.case-management-system.sjp-service {
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'caches Libra GoB outstanding fines query responses in'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up enforcement areas, organisation units, and prosecutors from'
+                this -> hmcts.cp.case-administration-subdomain.case-management-system.sjp-service {
                     title 'queries SJP case and defendant details from'
                     description 'Queries cases by ID and URN, sessions, account notes, employers, financial means, and defendant NI numbers for SJP-originated cases when enriching financial enforcement requests'
                 }
-                this -> cp.case-administration-subdomain.case-management-system.sjp-service {
+                this -> hmcts.cp.case-administration-subdomain.case-management-system.sjp-service {
                     title 'listens for SJP case decision re-submissions and set-asides from'
                     description 'Subscribes to public.sjp.events.case-decision-resubmitted and public.sjp.application-decision-set-aside so that the enforcement request deduplication filter is reset for the affected case URN, allowing a replacement financial enforcement request for the same case to be accepted rather than dropped as a duplicate'
                 }
-                this -> cp.id-mapper-system.system-id-mapper 'maps export identifiers using'
-                this -> libra 'submits fine accounts to and queries outstanding fines from'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -> hmcts.cp.id-mapper-system.system-id-mapper 'maps export identifiers using'
+                this -> hmcts.libra 'submits fine accounts to and queries outstanding fines from'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
             }
 
             staging-enforcement-database = datastore {
@@ -499,11 +499,11 @@ Receives financial enforcement requests from the NOWs and SJP Result Functions a
                 link https://github.com/hmcts/cpp-context-staging-dvla 'Repository'
 
                 this -> staging-dvla-database
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'stores DVLA notification payloads'
                     description 'Stores JSON payloads for DVLA driver notification PDFs (SJP D20 letters) and driver search audit report data for CSV generation'
                 }
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             staging-dvla-database = datastore {
@@ -525,7 +525,7 @@ Receives financial enforcement requests from the NOWs and SJP Result Functions a
                 link https://github.com/hmcts/cpp-context-hearing-nows 'Repository'
 
                 this -> hearing-nows-database
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             hearing-nows-database = datastore {
@@ -556,22 +556,22 @@ Turns decisions made in the Single Justice Procedure (SJP) into letters for defe
 
                 // Existing relationships
                 this -> resulting-database
-                this -[mi]-> cp.management-information-system.mi-system-data-service 'sends data to'
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
+                this -[mi]-> hmcts.cp.management-information-system.mi-system-data-service 'sends data to'
+                this -[mi]-> hmcts.cp.management-information-system.mi-report-data-service 'sends data to'
 
                 // New relationships (section 4)
-                this -> cp.reference-data-system.reference-data 'looks up reference data from'
-                this -> cp.reference-data-system.reference-data-offences 'looks up offence definitions from'
-                this -> cp.case-management-system.sjp-service 'retrieves case details from, and attaches generated letters to, cases in'
-                this -> cp.case-management-system.prosecution-case-file-service 'retrieves prosecution case details from'
-                this -> cp.document-generation-system.document-generator 'generates documents using'
-                this -[notify]-> cp.notification-notify 'sends letter notifications using'
-                this -> cp.file-service-system 'stores and retrieves files using'
-                this -> cp.id-mapper-system.system-id-mapper 'looks up IDs using'
-                this -> cp.case-management-system.material-service 'retrieves case material from'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -> cp.users-and-groups 'looks up user names using' {
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up reference data from'
+                this -> hmcts.cp.reference-data-system.reference-data-offences 'looks up offence definitions from'
+                this -> hmcts.cp.case-management-system.sjp-service 'retrieves case details from, and attaches generated letters to, cases in'
+                this -> hmcts.cp.case-management-system.prosecution-case-file-service 'retrieves prosecution case details from'
+                this -> hmcts.cp.document-generation-system.document-generator 'generates documents using'
+                this -[notify]-> hmcts.cp.notification-notify 'sends letter notifications using'
+                this -> hmcts.cp.file-service-system 'stores and retrieves files using'
+                this -> hmcts.cp.id-mapper-system.system-id-mapper 'looks up IDs using'
+                this -> hmcts.cp.case-management-system.material-service 'retrieves case material from'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -> hmcts.cp.users-and-groups 'looks up user names using' {
                     technology 'JSON/HTTPS'
                 }
             }

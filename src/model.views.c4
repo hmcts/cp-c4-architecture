@@ -3,62 +3,64 @@ views 'System Landscape' {
     view system-landscape {
         title 'Common Platform'
         include *
+        include hmcts, hmcts.*
+        include judiciary, judiciary.*
 
-        style cp {
+        style hmcts.cp {
             size large
         }
     }
 
     // Named 'index' so the landingPage redirect in likec4.config.ts lands here
-    view index of cp {
+    view index of hmcts.cp {
         title 'Subdomains and Products'
         include
-            cp,
-            cp.court-hearings-subdomain.*,
-            cp.scheduling-and-listing-subdomain,
-            cp.scheduling-and-listing-subdomain.*,
-            cp.case-administration-subdomain.*,
-            cp.opami-subdomain.*,
-            cp.case-ingestion-subdomain.*,
-            cp.shared-components-subdomain,
-            cp.shared-components-subdomain.*
+            hmcts.cp,
+            hmcts.cp.court-hearings-subdomain.*,
+            hmcts.cp.scheduling-and-listing-subdomain,
+            hmcts.cp.scheduling-and-listing-subdomain.*,
+            hmcts.cp.case-administration-subdomain.*,
+            hmcts.cp.opami-subdomain.*,
+            hmcts.cp.case-ingestion-subdomain.*,
+            hmcts.cp.shared-components-subdomain,
+            hmcts.cp.shared-components-subdomain.*
                 where kind is product,
-            cp.dlrm-subdomain,
-            cp.dlrm-subdomain.*
+            hmcts.cp.dlrm-subdomain,
+            hmcts.cp.dlrm-subdomain.*
         exclude * <-> *
 
-        style cp {
+        style hmcts.cp {
             opacity 0%
         }
     }
 
-    view common-platform of cp {
+    view common-platform of hmcts.cp {
         title 'Products and Components'
         include
-            cp,
-            cp.court-hearings-subdomain.*,
-            cp.scheduling-and-listing-subdomain,
-            cp.scheduling-and-listing-subdomain.*,
-            cp.case-administration-subdomain.*,
-            cp.opami-subdomain,
-            cp.opami-subdomain.*,
-            cp.case-ingestion-subdomain.*,
-            cp.shared-components-subdomain,
-            cp.shared-components-subdomain.*,
-            cp.dlrm-subdomain,
-            cp.dlrm-subdomain.*
+            hmcts.cp,
+            hmcts.cp.court-hearings-subdomain.*,
+            hmcts.cp.scheduling-and-listing-subdomain,
+            hmcts.cp.scheduling-and-listing-subdomain.*,
+            hmcts.cp.case-administration-subdomain.*,
+            hmcts.cp.opami-subdomain,
+            hmcts.cp.opami-subdomain.*,
+            hmcts.cp.case-ingestion-subdomain.*,
+            hmcts.cp.shared-components-subdomain,
+            hmcts.cp.shared-components-subdomain.*,
+            hmcts.cp.dlrm-subdomain,
+            hmcts.cp.dlrm-subdomain.*
         exclude * <-> *
 
-        style cp {
+        style hmcts.cp {
             opacity 0%
         }
     }
 
-    view shared-components-landscape of cp.shared-components-subdomain {
+    view shared-components-landscape of hmcts.cp.shared-components-subdomain {
         title 'Shared Components'
         include
-            cp.shared-components-subdomain,
-            cp.shared-components-subdomain.*
+            hmcts.cp.shared-components-subdomain,
+            hmcts.cp.shared-components-subdomain.*
                 where kind is shared-component or kind is product
         exclude * <-> *
     }

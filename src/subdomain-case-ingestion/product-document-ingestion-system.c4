@@ -1,5 +1,5 @@
 model {
-    extend cp.case-ingestion-subdomain {
+    extend hmcts.cp.case-ingestion-subdomain {
         document-ingestion-system = product {
             title 'Document Ingestion System'
             description 'Ingests bulk-scanned postal prosecution paperwork (plea forms, financial-means forms, MC100s) from a third-party scanning bureau, and manages the review-and-attachment lifecycle of prosecution documents awaiting attachment to Common Platform cases'
@@ -26,13 +26,13 @@ A Java EE event-sourced service that provides the Common Platform's ingestion ch
                 link https://github.com/hmcts/cpp-context-staging-bulkscan 'Repository'
 
                 this -> staging-bulkscan-database
-                this -> cp.case-ingestion-subdomain.cppi.staging-prosecutors-service 'attaches scanned prosecution documents to CPPI cases via (Azure Function)'
-                this -> cp.reference-data-system.reference-data 'looks up prosecutor organisation unit details from (Azure Function)'
-                this -> cp.case-management-system.sjp-service 'raises SJP reviews and processes SJP responses using'
-                this -> cp.id-mapper-system.system-id-mapper 'resolves scan-document submission references using'
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -> hmcts.cp.case-ingestion-subdomain.cppi.staging-prosecutors-service 'attaches scanned prosecution documents to CPPI cases via (Azure Function)'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up prosecutor organisation unit details from (Azure Function)'
+                this -> hmcts.cp.case-management-system.sjp-service 'raises SJP reviews and processes SJP responses using'
+                this -> hmcts.cp.id-mapper-system.system-id-mapper 'resolves scan-document submission references using'
+                this -[mi]-> hmcts.cp.management-information-system.mi-report-data-service 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
 
                 bulk-scan-provider -> this 'delivers scanned prosecution document ZIP packages (into a storage inbox) to'
             }
@@ -69,14 +69,14 @@ Note: for the document-content query, a custom audit interceptor strips binary c
                 link https://github.com/hmcts/cpp-context-prosecution-documentqueue 'Repository'
 
                 this -> prosecution-documentqueue-database
-                this -> cp.case-management-system.prosecution-case-file-service 'queries material metadata from, and subscribes to document review and submission events from'
-                this -> cp.id-mapper-system.system-id-mapper 'resolves case URNs to Common Platform case identifiers using'
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.case-management-system.prosecution-case-file-service 'queries material metadata from, and subscribes to document review and submission events from'
+                this -> hmcts.cp.id-mapper-system.system-id-mapper 'resolves case URNs to Common Platform case identifiers using'
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'reads inbound document content and metadata from'
                     description 'Uses the embedded File Service persistence library to retrieve document content and metadata for items in the review queue'
                 }
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
             }
 
             prosecution-documentqueue-database = datastore {
@@ -103,9 +103,9 @@ Note: for the document-content query, a custom audit interceptor strips binary c
 
                 this -> prosecution-documentqueue-service 'lists, updates and retrieves queue items from'
                 this -> staging-bulkscan-service 'retrieves scan envelope metadata and document thumbnails from'
-                this -> cp.case-management-system.progression-service 'searches for cases by URN using'
+                this -> hmcts.cp.case-management-system.progression-service 'searches for cases by URN using'
 
-                ctsc_staff -> this 'reviews and progresses scanned prosecution documents using'
+                hmcts.ctsc_staff -> this 'reviews and progresses scanned prosecution documents using'
             }
         }
     }

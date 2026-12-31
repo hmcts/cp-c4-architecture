@@ -135,6 +135,11 @@ Besides its generic outbound role, this service also acts as an inbound email ad
         users-and-groups-system = product {
             title 'Users and Groups System'
             summary 'Manages users, groups, organisations, roles and permissions'
+            description '''
+                Users and Groups is Common Platform's record of who its users are, which organisations they belong to, and which roles and permissions they hold. Administrators use it to manage roles and give people access. Some products also use it to give people access to particular cases or defendants.
+
+                When someone uses Common Platform, most services ask Users and Groups about that person, then decide for themselves what to allow. Users and Groups doesn't sign people in. Crime IDAM does that, and tells Users and Groups when users or organisations change.
+            '''
         
             manage-permissions-ui = user-interface {
                 title 'Manage Permissions UI'

@@ -9,7 +9,7 @@ model {
     cjse = external-system "Criminal Justice System Exchange" "Routes and forwards police cases to HMCTS"
     cps = external-system "Crown Prosecution Service (CPS)" "Prosecutes police-originated cases (submitted by police forces via CJSE/SPI). Some Non-Police Prosecutors route their prosecutions via CPS, in which case CPS replicates the NPP OU code when submitting to Common Platform"
     non-police-prosecutors = external-system "Non-Police Prosecutors (NPPs)" "Accredited non-police prosecuting authorities that submit prosecutions directly to Common Platform, authenticated at the APIM Gateway, which maps their certificate's Organisation Unit (OU) to a system user before the request reaches Common Platform. Covers two distinct audiences: criminal-case NPPs using CPPI (live users include e.g. Transport for London, TV Licensing and DVLA, among others); and non-police civil prosecuting authorities using CPCI (local authorities, regulatory bodies, and similar bodies prosecuting civil cases with non-criminal offence codes)"
-    crime-idam = external-system "Crime IDAM" ""
+    crime-idam = external-system "Crime IDAM" "Signs users in to Common Platform, and manages their accounts and organisations"
     dlrm-migration-platform = external-system "DLRM Migration Platform" "Platform for undertaking legacy system migrations"
     sdp = external-system "Strategic Data Platform (SDP)" "MOJ data platform for operational reports and statistics"
     hmpps-court-data-ingestion = external-system {

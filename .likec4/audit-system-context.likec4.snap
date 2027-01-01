@@ -2,7 +2,7 @@
   _type: 'element',
   tags: null,
   links: null,
-  viewOf: 'cp.opami-subdomain.audit-system',
+  viewOf: 'hmcts.cp.opami-subdomain.audit-system',
   _stage: 'layouted',
   sourcePath: 'src/subdomain-opami/model.views.opami.c4',
   description: null,
@@ -88,12 +88,12 @@
   },
   nodes: [
     {
-      id: 'cp.court-hearings-subdomain',
+      id: 'hmcts.cp.court-hearings-subdomain',
       parent: null,
       level: 0,
       children: [
-        'cp.court-hearings-subdomain.hearing-system',
-        'cp.court-hearings-subdomain.results-distribution-system',
+        'hmcts.cp.court-hearings-subdomain.hearing-system',
+        'hmcts.cp.court-hearings-subdomain.results-distribution-system',
       ],
       inEdges: [],
       outEdges: [
@@ -101,7 +101,7 @@
         'v3fvjj',
       ],
       title: 'Court Hearings',
-      modelRef: 'cp.court-hearings-subdomain',
+      modelRef: 'hmcts.cp.court-hearings-subdomain',
       shape: 'rectangle',
       color: 'pale-purple',
       style: {
@@ -126,18 +126,18 @@
       drifts: null,
     },
     {
-      id: 'cp.scheduling-and-listing-subdomain',
+      id: 'hmcts.cp.scheduling-and-listing-subdomain',
       parent: null,
       level: 0,
       children: [
-        'cp.scheduling-and-listing-subdomain.scheduling-and-listing-system',
+        'hmcts.cp.scheduling-and-listing-subdomain.scheduling-and-listing-system',
       ],
       inEdges: [],
       outEdges: [
         'ht78rh',
       ],
       title: 'Scheduling and Listing',
-      modelRef: 'cp.scheduling-and-listing-subdomain',
+      modelRef: 'hmcts.cp.scheduling-and-listing-subdomain',
       shape: 'rectangle',
       color: 'pale-green',
       style: {
@@ -162,13 +162,13 @@
       drifts: null,
     },
     {
-      id: 'cp.case-administration-subdomain',
+      id: 'hmcts.cp.case-administration-subdomain',
       parent: null,
       level: 0,
       children: [
-        'cp.case-administration-subdomain.advocate-portal',
-        'cp.case-administration-subdomain.work-management-system',
-        'cp.case-administration-subdomain.case-management-system',
+        'hmcts.cp.case-administration-subdomain.advocate-portal',
+        'hmcts.cp.case-administration-subdomain.work-management-system',
+        'hmcts.cp.case-administration-subdomain.case-management-system',
       ],
       inEdges: [
         'ya9mo0',
@@ -179,7 +179,7 @@
         '1i6f7qt',
       ],
       title: 'Case Administration',
-      modelRef: 'cp.case-administration-subdomain',
+      modelRef: 'hmcts.cp.case-administration-subdomain',
       shape: 'rectangle',
       color: 'pale-yellow',
       style: {
@@ -204,8 +204,8 @@
       drifts: null,
     },
     {
-      id: 'cp.case-administration-subdomain.advocate-portal',
-      parent: 'cp.case-administration-subdomain',
+      id: 'hmcts.cp.case-administration-subdomain.advocate-portal',
+      parent: 'hmcts.cp.case-administration-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -213,7 +213,7 @@
         'kszopg',
       ],
       title: 'Advocate Portal',
-      modelRef: 'cp.case-administration-subdomain.advocate-portal',
+      modelRef: 'hmcts.cp.case-administration-subdomain.advocate-portal',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -241,8 +241,8 @@
       drifts: null,
     },
     {
-      id: 'cp.case-administration-subdomain.work-management-system',
-      parent: 'cp.case-administration-subdomain',
+      id: 'hmcts.cp.case-administration-subdomain.work-management-system',
+      parent: 'hmcts.cp.case-administration-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -250,7 +250,7 @@
         '1i6f7qt',
       ],
       title: 'Work Management System',
-      modelRef: 'cp.case-administration-subdomain.work-management-system',
+      modelRef: 'hmcts.cp.case-administration-subdomain.work-management-system',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -278,14 +278,14 @@
       drifts: null,
     },
     {
-      id: 'cp.case-ingestion-subdomain',
+      id: 'hmcts.cp.case-ingestion-subdomain',
       parent: null,
       level: 0,
       children: [
-        'cp.case-ingestion-subdomain.cpci',
-        'cp.case-ingestion-subdomain.cppi',
-        'cp.case-ingestion-subdomain.document-ingestion-system',
-        'cp.case-ingestion-subdomain.spi',
+        'hmcts.cp.case-ingestion-subdomain.cpci',
+        'hmcts.cp.case-ingestion-subdomain.cppi',
+        'hmcts.cp.case-ingestion-subdomain.document-ingestion-system',
+        'hmcts.cp.case-ingestion-subdomain.spi',
       ],
       inEdges: [],
       outEdges: [
@@ -295,7 +295,7 @@
         'uttb1o',
       ],
       title: 'Case and Material Ingestion',
-      modelRef: 'cp.case-ingestion-subdomain',
+      modelRef: 'hmcts.cp.case-ingestion-subdomain',
       shape: 'rectangle',
       color: 'pale-blue',
       style: {
@@ -320,18 +320,18 @@
       drifts: null,
     },
     {
-      id: 'cp.dlrm-subdomain',
+      id: 'hmcts.cp.dlrm-subdomain',
       parent: null,
       level: 0,
       children: [
-        'cp.dlrm-subdomain.legacy-case-migration-system',
+        'hmcts.cp.dlrm-subdomain.legacy-case-migration-system',
       ],
       inEdges: [],
       outEdges: [
         '17gknbb',
       ],
       title: 'Decommissioning and Legacy Risk Mitigation (DLRM)',
-      modelRef: 'cp.dlrm-subdomain',
+      modelRef: 'hmcts.cp.dlrm-subdomain',
       shape: 'rectangle',
       color: 'pale-grey',
       style: {
@@ -356,12 +356,12 @@
       drifts: null,
     },
     {
-      id: 'cp.shared-components-subdomain',
+      id: 'hmcts.cp.shared-components-subdomain',
       parent: null,
       level: 0,
       children: [
-        'cp.shared-components-subdomain.reference-data-system',
-        'cp.shared-components-subdomain.users-and-groups-system',
+        'hmcts.cp.shared-components-subdomain.reference-data-system',
+        'hmcts.cp.shared-components-subdomain.users-and-groups-system',
       ],
       inEdges: [
         '13hgoww',
@@ -371,7 +371,7 @@
         'tvruoj',
       ],
       title: 'Shared Components',
-      modelRef: 'cp.shared-components-subdomain',
+      modelRef: 'hmcts.cp.shared-components-subdomain',
       shape: 'rectangle',
       color: 'pale-grey',
       style: {
@@ -396,8 +396,8 @@
       drifts: null,
     },
     {
-      id: 'cp.shared-components-subdomain.reference-data-system',
-      parent: 'cp.shared-components-subdomain',
+      id: 'hmcts.cp.shared-components-subdomain.reference-data-system',
+      parent: 'hmcts.cp.shared-components-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -405,7 +405,7 @@
         'tvruoj',
       ],
       title: 'Reference Data System',
-      modelRef: 'cp.shared-components-subdomain.reference-data-system',
+      modelRef: 'hmcts.cp.shared-components-subdomain.reference-data-system',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -433,8 +433,8 @@
       drifts: null,
     },
     {
-      id: 'cp.court-hearings-subdomain.hearing-system',
-      parent: 'cp.court-hearings-subdomain',
+      id: 'hmcts.cp.court-hearings-subdomain.hearing-system',
+      parent: 'hmcts.cp.court-hearings-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -442,7 +442,7 @@
         '1pezmf0',
       ],
       title: 'Hearing System',
-      modelRef: 'cp.court-hearings-subdomain.hearing-system',
+      modelRef: 'hmcts.cp.court-hearings-subdomain.hearing-system',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -470,8 +470,8 @@
       drifts: null,
     },
     {
-      id: 'cp.court-hearings-subdomain.results-distribution-system',
-      parent: 'cp.court-hearings-subdomain',
+      id: 'hmcts.cp.court-hearings-subdomain.results-distribution-system',
+      parent: 'hmcts.cp.court-hearings-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -479,7 +479,7 @@
         'v3fvjj',
       ],
       title: 'Results Distribution System',
-      modelRef: 'cp.court-hearings-subdomain.results-distribution-system',
+      modelRef: 'hmcts.cp.court-hearings-subdomain.results-distribution-system',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -507,8 +507,8 @@
       drifts: null,
     },
     {
-      id: 'cp.scheduling-and-listing-subdomain.scheduling-and-listing-system',
-      parent: 'cp.scheduling-and-listing-subdomain',
+      id: 'hmcts.cp.scheduling-and-listing-subdomain.scheduling-and-listing-system',
+      parent: 'hmcts.cp.scheduling-and-listing-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -516,7 +516,7 @@
         'ht78rh',
       ],
       title: 'Scheduling and Listing System',
-      modelRef: 'cp.scheduling-and-listing-subdomain.scheduling-and-listing-system',
+      modelRef: 'hmcts.cp.scheduling-and-listing-subdomain.scheduling-and-listing-system',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -544,8 +544,8 @@
       drifts: null,
     },
     {
-      id: 'cp.case-ingestion-subdomain.cpci',
-      parent: 'cp.case-ingestion-subdomain',
+      id: 'hmcts.cp.case-ingestion-subdomain.cpci',
+      parent: 'hmcts.cp.case-ingestion-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -553,7 +553,7 @@
         '11hihmn',
       ],
       title: 'Common Platform Civil Interface (CPCI)',
-      modelRef: 'cp.case-ingestion-subdomain.cpci',
+      modelRef: 'hmcts.cp.case-ingestion-subdomain.cpci',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -581,8 +581,8 @@
       drifts: null,
     },
     {
-      id: 'cp.case-ingestion-subdomain.cppi',
-      parent: 'cp.case-ingestion-subdomain',
+      id: 'hmcts.cp.case-ingestion-subdomain.cppi',
+      parent: 'hmcts.cp.case-ingestion-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -590,7 +590,7 @@
         'z895l8',
       ],
       title: 'Common Platform Prosecutor Interface (CPPI)',
-      modelRef: 'cp.case-ingestion-subdomain.cppi',
+      modelRef: 'hmcts.cp.case-ingestion-subdomain.cppi',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -618,8 +618,8 @@
       drifts: null,
     },
     {
-      id: 'cp.case-ingestion-subdomain.document-ingestion-system',
-      parent: 'cp.case-ingestion-subdomain',
+      id: 'hmcts.cp.case-ingestion-subdomain.document-ingestion-system',
+      parent: 'hmcts.cp.case-ingestion-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -627,7 +627,7 @@
         '11y9q3q',
       ],
       title: 'Document Ingestion System',
-      modelRef: 'cp.case-ingestion-subdomain.document-ingestion-system',
+      modelRef: 'hmcts.cp.case-ingestion-subdomain.document-ingestion-system',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -655,8 +655,8 @@
       drifts: null,
     },
     {
-      id: 'cp.case-ingestion-subdomain.spi',
-      parent: 'cp.case-ingestion-subdomain',
+      id: 'hmcts.cp.case-ingestion-subdomain.spi',
+      parent: 'hmcts.cp.case-ingestion-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -664,7 +664,7 @@
         'uttb1o',
       ],
       title: 'Standard Prosecutor Interface (SPI)',
-      modelRef: 'cp.case-ingestion-subdomain.spi',
+      modelRef: 'hmcts.cp.case-ingestion-subdomain.spi',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -692,8 +692,8 @@
       drifts: null,
     },
     {
-      id: 'cp.dlrm-subdomain.legacy-case-migration-system',
-      parent: 'cp.dlrm-subdomain',
+      id: 'hmcts.cp.dlrm-subdomain.legacy-case-migration-system',
+      parent: 'hmcts.cp.dlrm-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -701,7 +701,7 @@
         '17gknbb',
       ],
       title: 'Legacy Case Migration System',
-      modelRef: 'cp.dlrm-subdomain.legacy-case-migration-system',
+      modelRef: 'hmcts.cp.dlrm-subdomain.legacy-case-migration-system',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -729,12 +729,12 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain',
+      id: 'hmcts.cp.opami-subdomain',
       parent: null,
       level: 0,
       children: [
-        'cp.opami-subdomain.management-information-system',
-        'cp.opami-subdomain.audit-system',
+        'hmcts.cp.opami-subdomain.management-information-system',
+        'hmcts.cp.opami-subdomain.audit-system',
       ],
       inEdges: [
         '1pezmf0',
@@ -756,7 +756,7 @@
         '13hgoww',
       ],
       title: 'Operational and Management Information',
-      modelRef: 'cp.opami-subdomain',
+      modelRef: 'hmcts.cp.opami-subdomain',
       shape: 'rectangle',
       color: 'pale-red',
       style: {
@@ -781,8 +781,8 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain.management-information-system',
-      parent: 'cp.opami-subdomain',
+      id: 'hmcts.cp.opami-subdomain.management-information-system',
+      parent: 'hmcts.cp.opami-subdomain',
       level: 1,
       children: [],
       inEdges: [],
@@ -790,7 +790,7 @@
         'yu7g1h',
       ],
       title: 'Management Information System',
-      modelRef: 'cp.opami-subdomain.management-information-system',
+      modelRef: 'hmcts.cp.opami-subdomain.management-information-system',
       shape: 'rectangle',
       color: 'primary',
       style: {
@@ -818,8 +818,8 @@
       drifts: null,
     },
     {
-      id: 'cp.opami-subdomain.audit-system',
-      parent: 'cp.opami-subdomain',
+      id: 'hmcts.cp.opami-subdomain.audit-system',
+      parent: 'hmcts.cp.opami-subdomain',
       level: 1,
       children: [],
       inEdges: [
@@ -843,7 +843,7 @@
         '13hgoww',
       ],
       title: 'Audit System',
-      modelRef: 'cp.opami-subdomain.audit-system',
+      modelRef: 'hmcts.cp.opami-subdomain.audit-system',
       shape: 'rectangle',
       color: 'primary',
       style: {
@@ -871,8 +871,8 @@
       drifts: null,
     },
     {
-      id: 'cp.case-administration-subdomain.case-management-system',
-      parent: 'cp.case-administration-subdomain',
+      id: 'hmcts.cp.case-administration-subdomain.case-management-system',
+      parent: 'hmcts.cp.case-administration-subdomain',
       level: 1,
       children: [],
       inEdges: [
@@ -882,7 +882,7 @@
         '1g6jczk',
       ],
       title: 'Case Management System',
-      modelRef: 'cp.case-administration-subdomain.case-management-system',
+      modelRef: 'hmcts.cp.case-administration-subdomain.case-management-system',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -910,8 +910,8 @@
       drifts: null,
     },
     {
-      id: 'cp.shared-components-subdomain.users-and-groups-system',
-      parent: 'cp.shared-components-subdomain',
+      id: 'hmcts.cp.shared-components-subdomain.users-and-groups-system',
+      parent: 'hmcts.cp.shared-components-subdomain',
       level: 1,
       children: [],
       inEdges: [
@@ -921,7 +921,7 @@
         '1w8aog0',
       ],
       title: 'Users and Groups System',
-      modelRef: 'cp.shared-components-subdomain.users-and-groups-system',
+      modelRef: 'hmcts.cp.shared-components-subdomain.users-and-groups-system',
       shape: 'rectangle',
       color: 'secondary',
       style: {
@@ -953,8 +953,8 @@
     {
       id: 'ya9mo0',
       parent: null,
-      source: 'cp.opami-subdomain.audit-system',
-      target: 'cp.case-administration-subdomain.case-management-system',
+      source: 'hmcts.cp.opami-subdomain.audit-system',
+      target: 'hmcts.cp.case-administration-subdomain.case-management-system',
       label: 'resolves material IDs to cases using',
       relations: [
         '1xyujlp',
@@ -1014,8 +1014,8 @@
     {
       id: '13hgoww',
       parent: null,
-      source: 'cp.opami-subdomain.audit-system',
-      target: 'cp.shared-components-subdomain.users-and-groups-system',
+      source: 'hmcts.cp.opami-subdomain.audit-system',
+      target: 'hmcts.cp.shared-components-subdomain.users-and-groups-system',
       label: 'searches users by IDs and emails using',
       relations: [
         'sazkws',
@@ -1074,9 +1074,9 @@
     },
     {
       id: 'yu7g1h',
-      parent: 'cp.opami-subdomain',
-      source: 'cp.opami-subdomain.management-information-system',
-      target: 'cp.opami-subdomain.audit-system',
+      parent: 'hmcts.cp.opami-subdomain',
+      source: 'hmcts.cp.opami-subdomain.management-information-system',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         'hv2ud8',
@@ -1126,8 +1126,8 @@
     {
       id: '1pezmf0',
       parent: null,
-      source: 'cp.court-hearings-subdomain.hearing-system',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.court-hearings-subdomain.hearing-system',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         '5q1dvn',
@@ -1214,8 +1214,8 @@
     {
       id: 'v3fvjj',
       parent: null,
-      source: 'cp.court-hearings-subdomain.results-distribution-system',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.court-hearings-subdomain.results-distribution-system',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         'wztfwj',
@@ -1304,8 +1304,8 @@
     {
       id: 'ht78rh',
       parent: null,
-      source: 'cp.scheduling-and-listing-subdomain.scheduling-and-listing-system',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.scheduling-and-listing-subdomain.scheduling-and-listing-system',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         '1pz044l',
@@ -1393,8 +1393,8 @@
     {
       id: 'kszopg',
       parent: null,
-      source: 'cp.case-administration-subdomain.advocate-portal',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.case-administration-subdomain.advocate-portal',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         '17owwvr',
@@ -1479,8 +1479,8 @@
     {
       id: '1g6jczk',
       parent: null,
-      source: 'cp.case-administration-subdomain.case-management-system',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.case-administration-subdomain.case-management-system',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         '13xq1ju',
@@ -1563,8 +1563,8 @@
     {
       id: '1i6f7qt',
       parent: null,
-      source: 'cp.case-administration-subdomain.work-management-system',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.case-administration-subdomain.work-management-system',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         'ksk0bq',
@@ -1650,8 +1650,8 @@
     {
       id: '11hihmn',
       parent: null,
-      source: 'cp.case-ingestion-subdomain.cpci',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.case-ingestion-subdomain.cpci',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         '1b0wawh',
@@ -1700,8 +1700,8 @@
     {
       id: 'z895l8',
       parent: null,
-      source: 'cp.case-ingestion-subdomain.cppi',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.case-ingestion-subdomain.cppi',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         '9k093k',
@@ -1750,8 +1750,8 @@
     {
       id: '11y9q3q',
       parent: null,
-      source: 'cp.case-ingestion-subdomain.document-ingestion-system',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.case-ingestion-subdomain.document-ingestion-system',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         '11xpiq0',
@@ -1813,8 +1813,8 @@
     {
       id: 'uttb1o',
       parent: null,
-      source: 'cp.case-ingestion-subdomain.spi',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.case-ingestion-subdomain.spi',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         'zbfoy4',
@@ -1875,8 +1875,8 @@
     {
       id: '17gknbb',
       parent: null,
-      source: 'cp.dlrm-subdomain.legacy-case-migration-system',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.dlrm-subdomain.legacy-case-migration-system',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         '1jwwtlz',
@@ -1938,8 +1938,8 @@
     {
       id: '1w8aog0',
       parent: null,
-      source: 'cp.shared-components-subdomain.users-and-groups-system',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.shared-components-subdomain.users-and-groups-system',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         'isndtv',
@@ -2013,8 +2013,8 @@
     {
       id: 'tvruoj',
       parent: null,
-      source: 'cp.shared-components-subdomain.reference-data-system',
-      target: 'cp.opami-subdomain.audit-system',
+      source: 'hmcts.cp.shared-components-subdomain.reference-data-system',
+      target: 'hmcts.cp.opami-subdomain.audit-system',
       label: 'sends data to',
       relations: [
         '6zzwku',

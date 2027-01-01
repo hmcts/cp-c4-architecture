@@ -1,5 +1,5 @@
 model {
-    extend cp {
+    extend hmcts.cp {
         case-administration-subdomain = subdomain {
             title 'Case Administration'
             style {

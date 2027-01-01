@@ -2,108 +2,110 @@ views 'Shared Components / Users and Groups' {
 
     // Nearly every product checks access here, so in both views the products that only do that
     // are shown as one stacked box, to keep the diagrams readable
-    view users-and-groups-system-context of cp.users-and-groups-system {
+    view users-and-groups-system-context of hmcts.cp.users-and-groups-system {
         title '[System Context] Users and Groups System'
         autoLayout LeftRight
-        include cp.users-and-groups-system
-        include cp.shared-components-subdomain, cp.case-administration-subdomain, cp.court-hearings-subdomain, cp.opami-subdomain
-        include cp.other-products
+        include hmcts.cp.users-and-groups-system
+        include hmcts.cp.shared-components-subdomain, hmcts.cp.case-administration-subdomain, hmcts.cp.court-hearings-subdomain, hmcts.cp.opami-subdomain
+        include hmcts.cp.other-products
         exclude * -> *
 
         // Partners at product level
-        include element.kind = product <-> cp.users-and-groups-system
-        include element.kind = shared-component <-> cp.users-and-groups-system
-        include element.kind = external-system <-> cp.users-and-groups-system
-        include element.kind = actor <-> cp.users-and-groups-system
+        include element.kind = product <-> hmcts.cp.users-and-groups-system
+        include element.kind = shared-component <-> hmcts.cp.users-and-groups-system
+        include element.kind = external-system <-> hmcts.cp.users-and-groups-system
+        include element.kind = actor <-> hmcts.cp.users-and-groups-system
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared
-        include cp.other-products -> cp.users-and-groups-system
+        include hmcts.cp.other-products -> hmcts.cp.users-and-groups-system
 
         // These have several links each, which would otherwise be labelled [...]
-        include cp.case-management-system -> cp.users-and-groups-system
+        include hmcts.cp.case-management-system -> hmcts.cp.users-and-groups-system
             where kind is not auth
             with {
                 title 'grants and restricts access to cases, and looks up users and organisations using'
             }
-        include cp.hearing-system -> cp.users-and-groups-system
+        include hmcts.cp.hearing-system -> hmcts.cp.users-and-groups-system
             where kind is not auth
             with {
                 title 'grants and extends access, and looks up users and organisations using'
             }
-        include cp.results-distribution-system -> cp.users-and-groups-system
+        include hmcts.cp.results-distribution-system -> hmcts.cp.users-and-groups-system
             where kind is not auth
             with {
                 title 'looks up users and checks feature toggles using'
             }
 
-        style cp.case-administration-subdomain.*, cp.court-hearings-subdomain.*, cp.opami-subdomain.*, cp.reference-data-system, cp.other-products {
+        style hmcts.cp.case-administration-subdomain.*, hmcts.cp.court-hearings-subdomain.*, hmcts.cp.opami-subdomain.*, hmcts.cp.reference-data-system, hmcts.cp.other-products {
             color secondary
         }
     }
 
-    view users-and-groups-system-container-view of cp.users-and-groups-system {
+    view users-and-groups-system-container-view of hmcts.cp.users-and-groups-system {
         title '[Container View] Users and Groups System'
         autoLayout LeftRight 100 60
-        include cp.users-and-groups-system, cp.users-and-groups-system._
-        include cp.shared-components-subdomain, cp.case-administration-subdomain, cp.court-hearings-subdomain, cp.opami-subdomain
-        include cp.other-products
+        include hmcts.cp.users-and-groups-system, hmcts.cp.users-and-groups-system._
+        include hmcts.cp.shared-components-subdomain, hmcts.cp.case-administration-subdomain, hmcts.cp.court-hearings-subdomain, hmcts.cp.opami-subdomain
+        include hmcts.cp.other-products
         exclude * -> *
 
         // Partners at product level
-        include element.kind = product <-> cp.users-and-groups-system._
-        include element.kind = shared-component <-> cp.users-and-groups-system._
-        include element.kind = external-system <-> cp.users-and-groups-system._
-        include element.kind = actor <-> cp.users-and-groups-system._
-        include cp.users-and-groups-system._ <-> cp.users-and-groups-system._
+        include element.kind = product <-> hmcts.cp.users-and-groups-system._
+        include element.kind = shared-component <-> hmcts.cp.users-and-groups-system._
+        include element.kind = external-system <-> hmcts.cp.users-and-groups-system._
+        include element.kind = actor <-> hmcts.cp.users-and-groups-system._
+        include hmcts.cp.users-and-groups-system._ <-> hmcts.cp.users-and-groups-system._
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared or kind is ui-link
-        include cp.other-products -> cp.users-and-groups-system._
+        include hmcts.cp.other-products -> hmcts.cp.users-and-groups-system._
 
         // These have several links each, which would otherwise be labelled [...]
-        include cp.case-management-system -> cp.users-and-groups-system._
+        include hmcts.cp.case-management-system -> hmcts.cp.users-and-groups-system._
             where kind is not auth
             with {
                 title 'grants and restricts access to cases, and looks up users and organisations using'
             }
-        include cp.hearing-system -> cp.users-and-groups-system._
+        include hmcts.cp.hearing-system -> hmcts.cp.users-and-groups-system._
             where kind is not auth
             with {
                 title 'grants and extends access, and looks up users and organisations using'
             }
-        include cp.results-distribution-system -> cp.users-and-groups-system._
+        include hmcts.cp.results-distribution-system -> hmcts.cp.users-and-groups-system._
             where kind is not auth
             with {
                 title 'looks up users and checks feature toggles using'
             }
 
-        style cp.case-administration-subdomain.*, cp.court-hearings-subdomain.*, cp.opami-subdomain.*, cp.reference-data-system, cp.other-products {
+        style hmcts.cp.case-administration-subdomain.*, hmcts.cp.court-hearings-subdomain.*, hmcts.cp.opami-subdomain.*, hmcts.cp.reference-data-system, hmcts.cp.other-products {
             color secondary
         }
 
         // Three columns: who uses the system, the system itself, and what it depends on
-        rank source { cp.case-management-system, cp.advocate-portal, cp.hearing-system, cp.results-distribution-system, cp.audit-system, cp.other-products, crime-idam }
-        rank sink { cp.reference-data-system, cp.ssystem-announcement-system, cp.redis-cache-system, cp.users-and-groups-system.users-and-groups-database }
+        rank source { hmcts.cp.case-management-system, hmcts.cp.advocate-portal, hmcts.cp.hearing-system, hmcts.cp.results-distribution-system, hmcts.cp.audit-system, hmcts.cp.other-products, hmcts.crime-idam }
+        rank sink { hmcts.cp.reference-data-system, hmcts.cp.ssystem-announcement-system, hmcts.cp.redis-cache-system, hmcts.cp.users-and-groups-system.users-and-groups-database }
     }
 }
 
 views 'Shared Components / Reference Data' {
 
-    view reference-data-system-context of cp.reference-data-system {
+    view reference-data-system-context of hmcts.cp.reference-data-system {
         title '[System Context] Reference Data System'
         include *
-        include cp.court-hearings-subdomain.hearing-system
+        include hmcts.cp.court-hearings-subdomain.hearing-system
+        include element.kind = external-system <-> hmcts.cp.reference-data-system
         exclude * <-> *
             where kind is mi
     }
 
-    view reference-data-system-container-view of cp.reference-data-system {
+    view reference-data-system-container-view of hmcts.cp.reference-data-system {
         title '[Container View] Reference Data System'
         include
             *
-        include cp.shared-components-subdomain.redis-cache-system
+        include hmcts.cp.shared-components-subdomain.redis-cache-system
         exclude * -> *
-        include * <-> cp.reference-data-system._
-        include cp.reference-data-system._ <-> cp.reference-data-system._
+        include element.kind = external-system <-> hmcts.cp.reference-data-system._
+        include * <-> hmcts.cp.reference-data-system._
+        include hmcts.cp.reference-data-system._ <-> hmcts.cp.reference-data-system._
         exclude * <-> *
             where kind is mi
     }
@@ -111,7 +113,7 @@ views 'Shared Components / Reference Data' {
 
 views 'Shared Components / Notify' {
 
-    view notify-system-context of cp.notify-system {
+    view notify-system-context of hmcts.cp.notify-system {
         title '[System Context] Notify System'
         include *
     }
@@ -119,96 +121,96 @@ views 'Shared Components / Notify' {
 
 views 'Shared Components / Redis Cache' {
 
-    view redis-cache-system-context of cp.redis-cache-system {
+    view redis-cache-system-context of hmcts.cp.redis-cache-system {
         title '[System Context] Redis Cache'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
-        include cp.court-hearings-subdomain._
-        include cp.case-administration-subdomain._
-        include cp.scheduling-and-listing-subdomain._
-        include cp.opami-subdomain._
-        include cp.shared-components-subdomain._
+        include hmcts.cp.court-hearings-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.scheduling-and-listing-subdomain._
+        include hmcts.cp.opami-subdomain._
+        include hmcts.cp.shared-components-subdomain._
         exclude * -> *
-        include * <-> cp.redis-cache-system
+        include * <-> hmcts.cp.redis-cache-system
         exclude * <-> *
             where kind is mi
     }
 
-    view redis-cache-system-container-view of cp.redis-cache-system {
+    view redis-cache-system-container-view of hmcts.cp.redis-cache-system {
         title '[Container View] Redis Cache'
         include *
-        include cp.court-hearings-subdomain.results-distribution-system
-        include cp.case-administration-subdomain.case-management-system
-        include cp.scheduling-and-listing-subdomain.scheduling-and-listing-system
-        include cp.opami-subdomain.management-information-system
-        include cp.shared-components-subdomain.reference-data-system
-        include cp.shared-components-subdomain.users-and-groups-system
+        include hmcts.cp.court-hearings-subdomain.results-distribution-system
+        include hmcts.cp.case-administration-subdomain.case-management-system
+        include hmcts.cp.scheduling-and-listing-subdomain.scheduling-and-listing-system
+        include hmcts.cp.opami-subdomain.management-information-system
+        include hmcts.cp.shared-components-subdomain.reference-data-system
+        include hmcts.cp.shared-components-subdomain.users-and-groups-system
         exclude * -> *
-        include * <-> cp.redis-cache-system._
+        include * <-> hmcts.cp.redis-cache-system._
     }
 
-    view redis-cache-system-component-view of cp.redis-cache-system.redis-cache {
+    view redis-cache-system-component-view of hmcts.cp.redis-cache-system.redis-cache {
         title '[Component View] Redis Cache'
         include *
-        include cp.court-hearings-subdomain.results-distribution-system._
-        include cp.case-administration-subdomain.case-management-system._
-        include cp.scheduling-and-listing-subdomain.scheduling-and-listing-system._
-        include cp.opami-subdomain.management-information-system._
-        include cp.shared-components-subdomain.reference-data-system._
-        include cp.shared-components-subdomain.users-and-groups-system._
+        include hmcts.cp.court-hearings-subdomain.results-distribution-system._
+        include hmcts.cp.case-administration-subdomain.case-management-system._
+        include hmcts.cp.scheduling-and-listing-subdomain.scheduling-and-listing-system._
+        include hmcts.cp.opami-subdomain.management-information-system._
+        include hmcts.cp.shared-components-subdomain.reference-data-system._
+        include hmcts.cp.shared-components-subdomain.users-and-groups-system._
         exclude * -> *
-        include * <-> cp.redis-cache-system.redis-cache._
+        include * <-> hmcts.cp.redis-cache-system.redis-cache._
     }
 }
 
 views 'Shared Components / File Service' {
 
-    view file-service-system-context of cp.file-service-system {
+    view file-service-system-context of hmcts.cp.file-service-system {
         title '[System Context] File Service'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
-        include cp.court-hearings-subdomain._
-        include cp.case-administration-subdomain._
-        include cp.case-ingestion-subdomain._
-        include cp.shared-components-subdomain._
+        include hmcts.cp.court-hearings-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.case-ingestion-subdomain._
+        include hmcts.cp.shared-components-subdomain._
         exclude * -> *
-        include * <-> cp.file-service-system
+        include * <-> hmcts.cp.file-service-system
         exclude * <-> *
             where kind is mi
     }
 
-    view file-service-system-container-view of cp.file-service-system {
+    view file-service-system-container-view of hmcts.cp.file-service-system {
         title '[Container View] File Service'
         include *
-        include cp.court-hearings-subdomain.results-distribution-system
-        include cp.case-administration-subdomain.case-management-system
-        include cp.case-administration-subdomain.advocate-portal
-        include cp.case-ingestion-subdomain._
-        include cp.shared-components-subdomain.document-generation-system
-        include cp.shared-components-subdomain.reference-data-system
-        include cp.shared-components-subdomain.notify-system
+        include hmcts.cp.court-hearings-subdomain.results-distribution-system
+        include hmcts.cp.case-administration-subdomain.case-management-system
+        include hmcts.cp.case-administration-subdomain.advocate-portal
+        include hmcts.cp.case-ingestion-subdomain._
+        include hmcts.cp.shared-components-subdomain.document-generation-system
+        include hmcts.cp.shared-components-subdomain.reference-data-system
+        include hmcts.cp.shared-components-subdomain.notify-system
         exclude * -> *
-        include * <-> cp.file-service-system._
+        include * <-> hmcts.cp.file-service-system._
     }
 }
 
 views 'Shared Components / Document Generation' {
 
-    view document-generation-system-context of cp.document-generation-system {
+    view document-generation-system-context of hmcts.cp.document-generation-system {
         title '[System Context] Document Generation System'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
-        include cp.shared-components-subdomain._
-        include cp.case-administration-subdomain._
+        include hmcts.cp.shared-components-subdomain._
+        include hmcts.cp.case-administration-subdomain._
         exclude * -> *
-        include * <-> cp.document-generation-system
+        include * <-> hmcts.cp.document-generation-system
         exclude * <-> *
             where kind is mi
 
-        style cp.case-administration-subdomain.* {
+        style hmcts.cp.case-administration-subdomain.* {
             color secondary
         }
     }
@@ -216,62 +218,62 @@ views 'Shared Components / Document Generation' {
 
 views 'Shared Components / Id Mapper' {
 
-    view id-mapper-system-context of cp.id-mapper-system {
+    view id-mapper-system-context of hmcts.cp.id-mapper-system {
         title '[System Context] Id Mapper System'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
         exclude * -> *
-        include * <-> cp.id-mapper-system
+        include * <-> hmcts.cp.id-mapper-system
     }
 }
 
 views 'Shared Components / Scheduling' {
 
-    view scheduling-system-context of cp.scheduling-system {
+    view scheduling-system-context of hmcts.cp.scheduling-system {
         title '[System Context] Scheduling System'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
         exclude * -> *
-        include * <-> cp.scheduling-system
+        include * <-> hmcts.cp.scheduling-system
     }
 }
 
 views 'Shared Components / UI Notification' {
 
-    view ui-notification-system-context of cp.ui-notification-system {
+    view ui-notification-system-context of hmcts.cp.ui-notification-system {
         title '[System Context] UI Notification System'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
         exclude * -> *
-        include * <-> cp.ui-notification-system
+        include * <-> hmcts.cp.ui-notification-system
     }
 }
 
 views 'Shared Components / Support' {
 
-    view support-system-context of cp.support-system {
+    view support-system-context of hmcts.cp.support-system {
         title '[System Context] Support System'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
         exclude * -> *
-        include * <-> cp.support-system
+        include * <-> hmcts.cp.support-system
     }
 
-    view support-system-container-view of cp.support-system {
+    view support-system-container-view of hmcts.cp.support-system {
         title '[Container View] Support System'
         include *
-        include cp.shared-components-subdomain
+        include hmcts.cp.shared-components-subdomain
         exclude * -> *
 
-        include element.kind = product <-> cp.support-system._
-        include element.kind = shared-component <-> cp.support-system._
-        include element.kind = external-system <-> cp.support-system._
-        include element.kind = actor <-> cp.support-system._
-        include cp.support-system._ <-> cp.support-system._
+        include element.kind = product <-> hmcts.cp.support-system._
+        include element.kind = shared-component <-> hmcts.cp.support-system._
+        include element.kind = external-system <-> hmcts.cp.support-system._
+        include element.kind = actor <-> hmcts.cp.support-system._
+        include hmcts.cp.support-system._ <-> hmcts.cp.support-system._
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared or kind is ui-link
     }
@@ -279,24 +281,24 @@ views 'Shared Components / Support' {
 
 views 'Shared Components / System Announcement' {
 
-    view system-announcement-system-context of cp.ssystem-announcement-system {
+    view system-announcement-system-context of hmcts.cp.ssystem-announcement-system {
         title '[System Context] System Announcement System'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
         exclude * -> *
-        include * <-> cp.ssystem-announcement-system
+        include * <-> hmcts.cp.ssystem-announcement-system
     }
 }
 
 views 'Shared Components / Common Platform UI' {
 
-    view cp-user-interface-context of cp.cp-user-interface {
+    view cp-user-interface-context of hmcts.cp.cp-user-interface {
         title '[System Context] Common Platform User Interface'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
         exclude * -> *
-        include * <-> cp.cp-user-interface
+        include * <-> hmcts.cp.cp-user-interface
     }
 }

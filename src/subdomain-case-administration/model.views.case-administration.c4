@@ -1,39 +1,39 @@
 views 'Case Administration / Case Management System' {
 
-    view case-management-system-context of cp.case-management-system {
+    view case-management-system-context of hmcts.cp.case-management-system {
         title '[System Context] Case Management System'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
-        include cp.court-hearings-subdomain._
-        include cp.case-ingestion-subdomain._
-        include cp.scheduling-and-listing-subdomain._
+        include hmcts.cp.court-hearings-subdomain._
+        include hmcts.cp.case-ingestion-subdomain._
+        include hmcts.cp.scheduling-and-listing-subdomain._
         exclude * -> *
-        include * <-> cp.case-management-system
+        include * <-> hmcts.cp.case-management-system
         exclude * <-> *
             where kind is mi
 
-        style cp.case-ingestion-subdomain.*, cp.court-hearings-subdomain.*, cp.scheduling-and-listing-subdomain.* {
+        style hmcts.cp.case-ingestion-subdomain.*, hmcts.cp.court-hearings-subdomain.*, hmcts.cp.scheduling-and-listing-subdomain.* {
             color secondary
         }
     }
 
-    view case-management-system-container-view of cp.case-management-system {
+    view case-management-system-container-view of hmcts.cp.case-management-system {
         title '[Container View] Case Management System'
         include *
-        include cp.case-administration-subdomain
+        include hmcts.cp.case-administration-subdomain
         exclude * -> *
 
         // Partners at product level (typed, no enumeration)
-        include element.kind = product <-> cp.case-management-system._
-        include element.kind = shared-component <-> cp.case-management-system._
-        include element.kind = external-system <-> cp.case-management-system._
-        include element.kind = actor <-> cp.case-management-system._
-        include cp.case-management-system._ <-> cp.case-management-system._
+        include element.kind = product <-> hmcts.cp.case-management-system._
+        include element.kind = shared-component <-> hmcts.cp.case-management-system._
+        include element.kind = external-system <-> hmcts.cp.case-management-system._
+        include element.kind = actor <-> hmcts.cp.case-management-system._
+        include hmcts.cp.case-management-system._ <-> hmcts.cp.case-management-system._
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared or kind is ui-link
 
-        style cp.work-management-system, cp.advocate-portal, cp.case-document-knowledge-system, cp.court-hearings-subdomain.*, cp.case-ingestion-subdomain.*, cp.scheduling-and-listing-subdomain.* {
+        style hmcts.cp.work-management-system, hmcts.cp.advocate-portal, hmcts.cp.case-document-knowledge-system, hmcts.cp.court-hearings-subdomain.*, hmcts.cp.case-ingestion-subdomain.*, hmcts.cp.scheduling-and-listing-subdomain.* {
             color secondary
         }
     }
@@ -41,36 +41,36 @@ views 'Case Administration / Case Management System' {
 
 views 'Case Administration / Work Management System' {
 
-    view work-management-system-context of cp.work-management-system {
+    view work-management-system-context of hmcts.cp.work-management-system {
         title '[System Context] Work Management System'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
         exclude * -> *
-        include * <-> cp.work-management-system
+        include * <-> hmcts.cp.work-management-system
         exclude * <-> *
             where kind is mi
     }
 
-    view work-management-system-container-view of cp.work-management-system {
+    view work-management-system-container-view of hmcts.cp.work-management-system {
         title '[Container View] Work Management System'
         include *
 
         // Bring in services outside of CAD
-        include cp.court-hearings-subdomain.hearing-service
-        include cp.scheduling-and-listing-system.listing-service
-        include cp.case-management-system.progression-service
-        include cp.case-management-system.prosecution-case-file-service
-        include cp.case-management-system.sjp-service
-        include cp.advocate-portal.defence-service
+        include hmcts.cp.court-hearings-subdomain.hearing-service
+        include hmcts.cp.scheduling-and-listing-system.listing-service
+        include hmcts.cp.case-management-system.progression-service
+        include hmcts.cp.case-management-system.prosecution-case-file-service
+        include hmcts.cp.case-management-system.sjp-service
+        include hmcts.cp.advocate-portal.defence-service
         exclude * -> *
-        include * <-> cp.work-management-system._
-        include cp.work-management-system._ <-> cp.work-management-system._
+        include * <-> hmcts.cp.work-management-system._
+        include hmcts.cp.work-management-system._ <-> hmcts.cp.work-management-system._
         exclude * <-> *
             where kind is mi
     }
 
-    view work-management-system-component-view of cp.work-management-system {
+    view work-management-system-component-view of hmcts.cp.work-management-system {
         title '[Component View] Work Management System'
         include *
     }
@@ -78,39 +78,40 @@ views 'Case Administration / Work Management System' {
 
 views 'Case Administration / Case Document Knowledge' {
 
-    view case-document-knowledge-system-context of cp.case-document-knowledge-system {
+    view case-document-knowledge-system-context of hmcts.cp.case-document-knowledge-system {
         title '[System Context] Case Document Knowledge'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface or kind is component)
-        include cp.case-administration-subdomain._
-        include cp.court-hearings-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.court-hearings-subdomain._
         exclude * -> *
-        include * <-> cp.case-document-knowledge-system
+        include element.kind = external-system <-> hmcts.cp.case-document-knowledge-system
+        include * <-> hmcts.cp.case-document-knowledge-system
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared
 
-        style cp.court-hearings-subdomain.* {
+        style hmcts.cp.court-hearings-subdomain.* {
             color secondary
         }
     }
 
-    view case-document-knowledge-system-container-view of cp.case-document-knowledge-system {
+    view case-document-knowledge-system-container-view of hmcts.cp.case-document-knowledge-system {
         title '[Container View] Case Document Knowledge'
         include *
-        include cp.case-administration-subdomain
+        include hmcts.cp.case-administration-subdomain
         exclude * -> *
 
         // Partners at product level (typed, no enumeration)
-        include element.kind = product <-> cp.case-document-knowledge-system._
-        include element.kind = shared-component <-> cp.case-document-knowledge-system._
-        include element.kind = external-system <-> cp.case-document-knowledge-system._
-        include element.kind = actor <-> cp.case-document-knowledge-system._
-        include cp.case-document-knowledge-system._ <-> cp.case-document-knowledge-system._
+        include element.kind = product <-> hmcts.cp.case-document-knowledge-system._
+        include element.kind = shared-component <-> hmcts.cp.case-document-knowledge-system._
+        include element.kind = external-system <-> hmcts.cp.case-document-knowledge-system._
+        include element.kind = actor <-> hmcts.cp.case-document-knowledge-system._
+        include hmcts.cp.case-document-knowledge-system._ <-> hmcts.cp.case-document-knowledge-system._
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared or kind is ui-link
 
-        style cp.case-management-system, cp.court-hearings-subdomain.* {
+        style hmcts.cp.case-management-system, hmcts.cp.court-hearings-subdomain.* {
             color secondary
         }
     }
@@ -118,46 +119,46 @@ views 'Case Administration / Case Document Knowledge' {
 
 views 'Case Administration / Advocate Portal' {
 
-    view advocate-portal-system-context of cp.advocate-portal {
+    view advocate-portal-system-context of hmcts.cp.advocate-portal {
         title '[System Context] Advocate Portal'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
-        include cp.case-administration-subdomain._
-        include cp.court-hearings-subdomain._
-        include cp.shared-components-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.court-hearings-subdomain._
+        include hmcts.cp.shared-components-subdomain._
         exclude * -> *
-        include * <-> cp.advocate-portal
+        include * <-> hmcts.cp.advocate-portal
         exclude * <-> *
             where kind is mi
 
-        style cp.court-hearings-subdomain.*, cp.shared-components-subdomain.* {
+        style hmcts.cp.court-hearings-subdomain.*, hmcts.cp.shared-components-subdomain.* {
             color secondary
         }
     }
 
-    view advocate-portal-container-view of cp.advocate-portal {
+    view advocate-portal-container-view of hmcts.cp.advocate-portal {
         title '[Container View] Advocate Portal'
         include *
 
         // Bring in services outside of CAD
-        include cp.court-hearings-subdomain.hearing-service
-        include cp.scheduling-and-listing-system.listing-service
-        include cp.case-management-system.progression-service
-        include cp.case-management-system.material-service
-        include cp.users-and-groups-system.users-and-groups
-        include cp.reference-data-system.reference-data
-        include cp.reference-data-system.reference-data-offences
-        include cp.document-generation-system.document-generator
+        include hmcts.cp.court-hearings-subdomain.hearing-service
+        include hmcts.cp.scheduling-and-listing-system.listing-service
+        include hmcts.cp.case-management-system.progression-service
+        include hmcts.cp.case-management-system.material-service
+        include hmcts.cp.users-and-groups-system.users-and-groups
+        include hmcts.cp.reference-data-system.reference-data
+        include hmcts.cp.reference-data-system.reference-data-offences
+        include hmcts.cp.document-generation-system.document-generator
         exclude * -> *
-        include * <-> cp.advocate-portal._
-        include cp.advocate-portal._ <-> cp.advocate-portal._
+        include * <-> hmcts.cp.advocate-portal._
+        include hmcts.cp.advocate-portal._ <-> hmcts.cp.advocate-portal._
         exclude * <-> *
             where kind is mi
 
     }
 
-    view advocate-portal-component-view of cp.advocate-portal {
+    view advocate-portal-component-view of hmcts.cp.advocate-portal {
         title '[Component View] Advocate Portal'
         include *
     }

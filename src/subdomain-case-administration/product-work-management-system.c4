@@ -1,12 +1,12 @@
 model {
-    extend cp.case-administration-subdomain {
+    extend hmcts.cp.case-administration-subdomain {
         work-management-system = product {
             title 'Work Management System'
             description 'Manages work queues for case activity tasks'
 
-            ctsc_manager -> work-management-system 'Manages CTSC team\'s activity/task workload'
-            ctsc_manager -> camunda-optimize 'Reviews dashboards and team performance metrics'
-            ctsc_staff -> work-management-system 'Actions activity/tasks to provide support and helpdesk functions'
+            hmcts.ctsc_manager -> work-management-system 'Manages CTSC team\'s activity/task workload'
+            hmcts.ctsc_manager -> camunda-optimize 'Reviews dashboards and team performance metrics'
+            hmcts.ctsc_staff -> work-management-system 'Actions activity/tasks to provide support and helpdesk functions'
 
             work-management-ui = user-interface {
                 title 'Work Management UI'
@@ -23,8 +23,8 @@ model {
 
                 this -> work-management-proxy 'makes API calls to'
 
-                ctsc_manager -> this 'Manages CTSC activity workloads'
-                ctsc_staff -> this 'Action CTSC activities'
+                hmcts.ctsc_manager -> this 'Manages CTSC activity workloads'
+                hmcts.ctsc_staff -> this 'Action CTSC activities'
             }
 
             work-management-proxy = microservice {
@@ -36,7 +36,7 @@ model {
                 }
                 link https://github.com/hmcts/cpp-context-work-management-proxy 'Repository'
                 this -> business-process-service 'makes API calls to'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
 
@@ -49,14 +49,14 @@ model {
                 }
                 link https://github.com/hmcts/cpp-context-businessprocesses 'Repository'
                 this -> camunda 'makes API calls to'
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                cp.hearing-service -> this 'Sends hearing outcome updates to update business process activities'
-                cp.prosecution-case-file-service -> this 'Sends case creation failures to update business process activities'
-                cp.progression-service -> this 'Sends case record updates to update business process activities'
-                cp.sjp-service -> this 'Sends SJP case record updates to update business process activities'
-                cp.listing-service -> this 'Sends hearing scheduling updates to update business process activities'
-                cp.defence-service -> this 'Sends defence case updates to update business process activities'
+                this -[mi]-> hmcts.cp.management-information-system.mi-report-data-service 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                hmcts.cp.hearing-service -> this 'Sends hearing outcome updates to update business process activities'
+                hmcts.cp.prosecution-case-file-service -> this 'Sends case creation failures to update business process activities'
+                hmcts.cp.progression-service -> this 'Sends case record updates to update business process activities'
+                hmcts.cp.sjp-service -> this 'Sends SJP case record updates to update business process activities'
+                hmcts.cp.listing-service -> this 'Sends hearing scheduling updates to update business process activities'
+                hmcts.cp.defence-service -> this 'Sends defence case updates to update business process activities'
                 // TODO @matthew.rich Needs to be created
                 //cp.correspondence-service -> this 'Creates & Updates Tasks'
             }
@@ -80,9 +80,9 @@ No service has been found that subscribes to `public.boxwork-application-complet
                 }
                 link https://github.com/hmcts/cpp-context-boxworkmanagement 'Repository'
                 this -> camunda-database 'stores boxwork process instances in'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                cp.case-management-system.progression-service -> this 'refers court applications for box hearings to'
-                cp.hearing-system.hearing-service -> this 'notifies box hearing results to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                hmcts.cp.case-management-system.progression-service -> this 'refers court applications for box hearings to'
+                hmcts.cp.hearing-system.hearing-service -> this 'notifies box hearing results to'
             }
 
             camunda = application {

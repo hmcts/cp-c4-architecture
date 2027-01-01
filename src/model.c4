@@ -1,4 +1,5 @@
 model {
+    extend hmcts {
 
     cp = system 'Common Platform' {
         title 'Common Platform'
@@ -17,5 +18,6 @@ model {
           * User Management
           * Work Management
         '''
+    }
     }
 }

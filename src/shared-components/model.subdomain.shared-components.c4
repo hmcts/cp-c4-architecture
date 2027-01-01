@@ -1,5 +1,5 @@
 model {
-    extend cp {
+    extend hmcts.cp {
         shared-components-subdomain = subdomain {
             title 'Shared Components'
             style {

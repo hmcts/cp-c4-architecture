@@ -1,5 +1,5 @@
 model {
-    extend cp.court-hearings-subdomain {
+    extend hmcts.cp.court-hearings-subdomain {
         online-plea = product {
             title 'Online Plea'
             description 'Allows defendants to enter a plea online for SJP cases'

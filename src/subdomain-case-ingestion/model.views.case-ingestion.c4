@@ -1,150 +1,152 @@
 views 'Case Ingestion / SPI' {
-    view spi-system-context of cp.spi {
+    view spi-system-context of hmcts.cp.spi {
         title '[System Context] SPI'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface or kind is component)
-        include cp.case-administration-subdomain._
-        include cp.court-hearings-subdomain._
-        include cp.shared-components-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.court-hearings-subdomain._
+        include hmcts.cp.shared-components-subdomain._
             where kind is product
         exclude * -> *
-        include * <-> cp.spi
+        include element.kind = external-system <-> hmcts.cp.spi
+        include * <-> hmcts.cp.spi
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared
 
-        style cp.case-administration-subdomain.*, cp.court-hearings-subdomain.*, cp.shared-components-subdomain.* {
+        style hmcts.cp.case-administration-subdomain.*, hmcts.cp.court-hearings-subdomain.*, hmcts.cp.shared-components-subdomain.* {
             color secondary
         }
     }
 
-    view spi-container-view of cp.spi {
+    view spi-container-view of hmcts.cp.spi {
         title '[Container View] SPI'
         include *
-        include cp.case-administration-subdomain._
-        include cp.court-hearings-subdomain._
-        include cp.shared-components-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.court-hearings-subdomain._
+        include hmcts.cp.shared-components-subdomain._
             where kind is product
         exclude * -> *
-        include * <-> cp.spi._
-        include cp.spi._ <-> cp.spi._
+        include element.kind = external-system <-> hmcts.cp.spi._
+        include * <-> hmcts.cp.spi._
+        include hmcts.cp.spi._ <-> hmcts.cp.spi._
         exclude * <-> *
             where kind is mi or kind is auth or kind is shared
 
-        style cp.case-administration-subdomain.*, cp.court-hearings-subdomain.*, cp.shared-components-subdomain.* {
+        style hmcts.cp.case-administration-subdomain.*, hmcts.cp.court-hearings-subdomain.*, hmcts.cp.shared-components-subdomain.* {
             color secondary
         }
     }
 }
 
 views 'Case Ingestion / CPPI' {
-    view cppi-system-context of cp.cppi {
+    view cppi-system-context of hmcts.cp.cppi {
         title '[System Context] CPPI'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface or kind is component)
-        include cp.case-administration-subdomain._
-        include cp.shared-components-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.shared-components-subdomain._
             where kind is product
         exclude * -> *
-        include * <-> cp.cppi
+        include * <-> hmcts.cp.cppi
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared
 
-        style cp.case-administration-subdomain.*, cp.shared-components-subdomain.* {
+        style hmcts.cp.case-administration-subdomain.*, hmcts.cp.shared-components-subdomain.* {
             color secondary
         }
     }
 
-    view cppi-container-view of cp.cppi {
+    view cppi-container-view of hmcts.cp.cppi {
         title '[Container View] CPPI'
         include *
-        include cp.case-administration-subdomain._
-        include cp.shared-components-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.shared-components-subdomain._
             where kind is product
         exclude * -> *
-        include * <-> cp.cppi._
-        include cp.cppi._ <-> cp.cppi._
+        include * <-> hmcts.cp.cppi._
+        include hmcts.cp.cppi._ <-> hmcts.cp.cppi._
         exclude * <-> *
             where kind is mi or kind is auth or kind is shared
 
-        style cp.case-administration-subdomain.*, cp.shared-components-subdomain.* {
+        style hmcts.cp.case-administration-subdomain.*, hmcts.cp.shared-components-subdomain.* {
             color secondary
         }
     }
 }
 
 views 'Case Ingestion / CPCI' {
-    view cpci-system-context of cp.cpci {
+    view cpci-system-context of hmcts.cp.cpci {
         title '[System Context] CPCI'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface or kind is component)
-        include cp.case-administration-subdomain._
-        include cp.shared-components-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.shared-components-subdomain._
             where kind is product
         exclude * -> *
-        include * <-> cp.cpci
+        include * <-> hmcts.cp.cpci
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared
 
-        style cp.case-administration-subdomain.*, cp.shared-components-subdomain.* {
+        style hmcts.cp.case-administration-subdomain.*, hmcts.cp.shared-components-subdomain.* {
             color secondary
         }
     }
 
-    view cpci-container-view of cp.cpci {
+    view cpci-container-view of hmcts.cp.cpci {
         title '[Container View] CPCI'
         include *
-        include cp.case-administration-subdomain._
-        include cp.shared-components-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.shared-components-subdomain._
             where kind is product
         exclude * -> *
-        include * <-> cp.cpci._
-        include cp.cpci._ <-> cp.cpci._
+        include * <-> hmcts.cp.cpci._
+        include hmcts.cp.cpci._ <-> hmcts.cp.cpci._
         exclude * <-> *
             where kind is mi or kind is auth or kind is shared
 
-        style cp.case-administration-subdomain.*, cp.shared-components-subdomain.* {
+        style hmcts.cp.case-administration-subdomain.*, hmcts.cp.shared-components-subdomain.* {
             color secondary
         }
     }
 }
 
 views 'Case Ingestion / Document Ingestion' {
-    view document-ingestion-system-context of cp.document-ingestion-system {
+    view document-ingestion-system-context of hmcts.cp.document-ingestion-system {
         title '[System Context] Document Ingestion System'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface or kind is component)
-        include cp.case-administration-subdomain._
-        include cp.case-ingestion-subdomain._
-        include cp.shared-components-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.case-ingestion-subdomain._
+        include hmcts.cp.shared-components-subdomain._
             where kind is product
         exclude * -> *
-        include * <-> cp.document-ingestion-system
+        include * <-> hmcts.cp.document-ingestion-system
         exclude * <-> *
             where kind is audit or kind is mi or kind is auth or kind is shared
 
-        style cp.case-administration-subdomain.*, cp.case-ingestion-subdomain.*, cp.shared-components-subdomain.* {
+        style hmcts.cp.case-administration-subdomain.*, hmcts.cp.case-ingestion-subdomain.*, hmcts.cp.shared-components-subdomain.* {
             color secondary
         }
     }
 
-    view document-ingestion-system-container-view of cp.document-ingestion-system {
+    view document-ingestion-system-container-view of hmcts.cp.document-ingestion-system {
         title '[Container View] Document Ingestion System'
         include *
-        include cp.case-administration-subdomain._
-        include cp.case-ingestion-subdomain._
-        include cp.shared-components-subdomain._
+        include hmcts.cp.case-administration-subdomain._
+        include hmcts.cp.case-ingestion-subdomain._
+        include hmcts.cp.shared-components-subdomain._
             where kind is product
         exclude * -> *
-        include * <-> cp.document-ingestion-system._
-        include cp.document-ingestion-system._ <-> cp.document-ingestion-system._
+        include * <-> hmcts.cp.document-ingestion-system._
+        include hmcts.cp.document-ingestion-system._ <-> hmcts.cp.document-ingestion-system._
         exclude * <-> *
             where kind is mi or kind is auth or kind is shared
 
-        style cp.case-administration-subdomain.*, cp.case-ingestion-subdomain.*, cp.shared-components-subdomain.* {
+        style hmcts.cp.case-administration-subdomain.*, hmcts.cp.case-ingestion-subdomain.*, hmcts.cp.shared-components-subdomain.* {
             color secondary
         }
     }

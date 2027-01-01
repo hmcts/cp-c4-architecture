@@ -1,5 +1,5 @@
 model {
-    extend cp.shared-components-subdomain {
+    extend hmcts.cp.shared-components-subdomain {
 
         notify-system = shared-component {
             title 'Notify System'
@@ -21,12 +21,12 @@ Besides its generic outbound role, this service also acts as an inbound email ad
 
                     link https://github.com/hmcts/cpp-context-notification-notify 'Repository'
 
-                    this -[notify]-> nces_recipients 'sends NCES extract emails to'
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                    this -[notify]-> hmcts.nces_recipients 'sends NCES extract emails to'
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'retrieves email attachments'
                     description 'Retrieves file attachments (informant register CSVs, notification PDFs) for inclusion in emails sent via GOV.UK Notify'
                 }
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
         }
 
@@ -44,7 +44,7 @@ Besides its generic outbound role, this service also acts as an inbound email ad
                     link https://github.com/hmcts/cpp-context-system-id-mapper 'Repository'
 
                     this -> id-mapper-database
-                    this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                    this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             id-mapper-database = datastore {
@@ -71,7 +71,7 @@ Besides its generic outbound role, this service also acts as an inbound email ad
                 link https://github.com/hmcts/cpp-context-system-scheduling 'Repository'
 
                 this -> scheduling-database
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             scheduling-database = datastore {
@@ -98,7 +98,7 @@ Besides its generic outbound role, this service also acts as an inbound email ad
                 link https://github.com/hmcts/cpp-context-notification 'Repository'
 
                 this -> notification-database
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             notification-database = datastore {
@@ -124,11 +124,11 @@ Besides its generic outbound role, this service also acts as an inbound email ad
                 }
                 link https://github.com/hmcts/cpp-context-system-doc-generator 'Repository'
 
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'reads and writes generated documents'
                     description 'Retrieves JSON template payloads for document rendering, and stores rendered output documents (PDF, CSV, HTML) produced by Docmosis, Thymeleaf, or CSV rendering engines'
                 }
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
         }
 
@@ -155,7 +155,7 @@ Besides its generic outbound role, this service also acts as an inbound email ad
                 link https://github.com/hmcts/cpp-ui-managepermissions 'Repository'
 
                 this -> users-and-groups 'updates user and group data' 'JSON/HTTPS'
-                this -> cp.reference-data-system.reference-data 'looks up related organisation units from' 'JSON/HTTPS'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up related organisation units from' 'JSON/HTTPS'
                 this -> system-announcement 'manages system-wide announcements using' 'JSON/HTTPS'
             }
 
@@ -170,10 +170,10 @@ Besides its generic outbound role, this service also acts as an inbound email ad
                 link https://github.com/hmcts/cpp-context-users-groups 'Repository'
 
                 this -> users-and-groups-database 'stores user and group data in'
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-5 'caches user, group and permission data in'
-                this -[mi]-> cp.management-information-system.mi-system-data-service 'sends data to'
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-5 'caches user, group and permission data in'
+                this -[mi]-> hmcts.cp.management-information-system.mi-system-data-service 'sends data to'
+                this -[mi]-> hmcts.cp.management-information-system.mi-report-data-service 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             users-and-groups-database = datastore {
@@ -205,7 +205,7 @@ Supports two inbound transports via a configuration switch: the live mode consum
                 }
                 link https://github.com/hmcts/cpp-mbd-idam-integration 'Repository'
 
-                crime-idam -> this 'sends user and group changes to' {
+                hmcts.crime-idam -> this 'sends user and group changes to' {
                     technology 'JMS (ActiveMQ)'
                 }
                 this -> users-and-groups 'updates user and group data' {
@@ -232,8 +232,8 @@ Supports two inbound transports via a configuration switch: the live mode consum
                 link https://github.com/hmcts/cpp-context-support 'Repository'
 
                 this -> support-database
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             support-database = datastore {
@@ -261,8 +261,8 @@ Supports two inbound transports via a configuration switch: the live mode consum
                 link https://github.com/hmcts/cpp-context-system-announcement 'Repository'
 
                 this -> system-announcement-database
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             system-announcement-database = datastore {
@@ -288,14 +288,14 @@ Supports two inbound transports via a configuration switch: the live mode consum
                 link https://github.com/hmcts/cpp-context-reference-data 'Repository'
 
                 this -> reference-data-database
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'caches reference data query responses in'
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-0 'caches reference data query responses in'
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'retrieves uploaded data files'
                     description 'Retrieves uploaded CSV files containing judiciary reference data (judges, magistrates, LJA mappings) for validation and import'
                 }
-                this -[mi]-> cp.management-information-system.mi-system-data-service 'sends data to'
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[mi]-> hmcts.cp.management-information-system.mi-system-data-service 'sends data to'
+                this -[mi]-> hmcts.cp.management-information-system.mi-report-data-service 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             reference-data-database = datastore {
@@ -317,7 +317,7 @@ Supports two inbound transports via a configuration switch: the live mode consum
                 link https://github.com/hmcts/cpp-context-referencedata-offences 'Repository'
 
                 this -> reference-data-offences-database
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             reference-data-offences-database = datastore {
@@ -339,11 +339,11 @@ Supports two inbound transports via a configuration switch: the live mode consum
                 link https://github.com/hmcts/cpp-context-staging-pnld-offences 'Repository'
 
                 this -> pnld-offences-database
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'retrieves offence data files'
                     description 'Retrieves uploaded ZIP files containing PNLD offence definition XMLs for batch validation and import into offences reference data'
                 }
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             pnld-offences-database = datastore {
@@ -372,7 +372,7 @@ Supports two inbound transports via a configuration switch: the live mode consum
                 link https://github.com/hmcts/service-cp-refdata-courthearing-courthouses 'Repository'
 
                 this -> reference-data 'fetches courthouse data from'
-                hmpps-court-data-ingestion -[api-marketplace]-> this 'looks up courthouse and courtroom details using'
+                hmpps.hmpps-court-data-ingestion -[api-marketplace]-> this 'looks up courthouse and courtroom details using'
                 track-a-case -[api-marketplace]-> this 'got courthouse data (decommissioned)'
             }
         }
@@ -462,11 +462,11 @@ Supports two inbound transports via a configuration switch: the live mode consum
 // Not a real product: it stands for all those that check access, so the Users and Groups
 // views don't have to show each one. The real links are on the products themselves.
 model {
-    extend cp {
+    extend hmcts.cp {
         other-products = placeholder {
             title 'Other Common Platform products'
 
-            this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+            this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
         }
     }
 }

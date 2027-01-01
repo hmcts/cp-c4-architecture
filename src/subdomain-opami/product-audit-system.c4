@@ -1,5 +1,5 @@
 model {
-    extend cp.opami-subdomain {
+    extend hmcts.cp.opami-subdomain {
         audit-system = product {
             title 'Audit System'
             description 'Stores audit logs and enables querying of audit data for forensic audit purposes'
@@ -71,10 +71,10 @@ model {
                 this -> fabric-data-pipeline 'triggers report generation via' {
                     technology 'JSON/HTTPS (Fabric REST API)'
                 }
-                this -> cp.id-mapper-system.system-id-mapper 'resolves case URNs to case IDs using'
-                this -> cp.case-management-system.progression-service 'resolves material IDs to cases using'
-                this -> cp.users-and-groups-system.users-and-groups 'searches users by IDs and emails using'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -> hmcts.cp.id-mapper-system.system-id-mapper 'resolves case URNs to case IDs using'
+                this -> hmcts.cp.case-management-system.progression-service 'resolves material IDs to cases using'
+                this -> hmcts.cp.users-and-groups-system.users-and-groups 'searches users by IDs and emails using'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
             }
 
             audit-reports-ui = user-interface {

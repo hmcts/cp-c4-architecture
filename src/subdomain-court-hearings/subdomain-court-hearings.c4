@@ -1,5 +1,5 @@
 model {
-    extend cp {
+    extend hmcts.cp {
         court-hearings-subdomain = subdomain {
             title 'Court Hearings'
             style {

@@ -57,6 +57,16 @@ specification {
         }
     }
 
+    // An organisation outside Common Platform. Groups the external systems it runs
+    element organisation {
+        notation "Organisation"
+        technology 'Organisation'
+        style {
+            color muted
+            opacity 20%
+        }
+    }
+
     element external-system {
         notation "External Software System"
         technology 'External System'

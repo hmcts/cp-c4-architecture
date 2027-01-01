@@ -1,5 +1,5 @@
 model {
-    extend cp.case-administration-subdomain {
+    extend hmcts.cp.case-administration-subdomain {
         case-management-system = product {
             title 'Case Management System'
             description 'Manages cases'
@@ -17,7 +17,7 @@ model {
                     icon tech:angular
                 }
                 link https://github.com/hmcts/cpp-ui-prosecution-casefile 'Repository'
-                this -> cp.users-and-groups {
+                this -> hmcts.cp.users-and-groups {
                     title 'grants and restricts access to cases, and looks up users and organisations using'
                     description 'Gives a user access to a case once they have recorded a reason, and restricts a case to named users or lifts the restriction'
                     technology 'JSON/HTTPS'
@@ -38,7 +38,7 @@ model {
                 link https://github.com/hmcts/cpp-ui-sjp 'Repository'
 
                 this -> sjp-service "makes API calls to"
-                this -> cp.users-and-groups 'looks up organisations using' {
+                this -> hmcts.cp.users-and-groups 'looks up organisations using' {
                     technology 'JSON/HTTPS'
                 }
             }
@@ -57,7 +57,7 @@ model {
                 link https://github.com/hmcts/cpp-ui-case-management 'Repository'
 
                 this -> progression-service "makes API calls to"
-                this -> cp.users-and-groups 'looks up organisations using' {
+                this -> hmcts.cp.users-and-groups 'looks up organisations using' {
                     technology 'JSON/HTTPS'
                 }
             }
@@ -91,10 +91,10 @@ Authentication is per-user via the IdAM platform (one username and password per 
 
                 this -> sjp-service 'searches, reviews, and updates SJP cases using'
                 this -> prosecution-case-file-service 'creates manual SJP prosecutions using'
-                this -> cp.reference-data-system.reference-data 'looks up reference data and manages non-standard prosecutors using'
-                this -> cp.reference-data-system.reference-data-offences 'searches for offence definitions using'
-                this -> cp.management-information-system.mi-report-data-service 'retrieves SJP resulted-case counts and exports from'
-                this -> cp.case-ingestion-subdomain.cppi.staging-tfl 'contains stale Angular client code calling (the Staging TfL backend is decommissioned — UI code needs cleanup)'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up reference data and manages non-standard prosecutors using'
+                this -> hmcts.cp.reference-data-system.reference-data-offences 'searches for offence definitions using'
+                this -> hmcts.cp.management-information-system.mi-report-data-service 'retrieves SJP resulted-case counts and exports from'
+                this -> hmcts.cp.case-ingestion-subdomain.cppi.staging-tfl 'contains stale Angular client code calling (the Staging TfL backend is decommissioned — UI code needs cleanup)'
             }
 
             progression-service = microservice {
@@ -113,19 +113,19 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 }
                 link https://github.com/hmcts/cpp-context-progression 'Repository'
                 this -> progression-database
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'stores court document payloads'
                     description 'Stores JSON template payloads for PDF generation and generated court documents including NOWs, court registers, trial record sheets, summons, and online plea documents'
                 }
-                this -> cp.shared-components-subdomain.document-generation-system.document-generator 'requests PDF generation from'
-                this -[notify]-> cp.notification-notify 'sends court register and other document emails via'
-                this -[mi]-> cp.management-information-system.mi-system-data-service 'sends data to'
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
+                this -> hmcts.cp.shared-components-subdomain.document-generation-system.document-generator 'requests PDF generation from'
+                this -[notify]-> hmcts.cp.notification-notify 'sends court register and other document emails via'
+                this -[mi]-> hmcts.cp.management-information-system.mi-system-data-service 'sends data to'
+                this -[mi]-> hmcts.cp.management-information-system.mi-report-data-service 'sends data to'
                 this -> application-court-orders-service 'retrieves active court orders by defendant for prosecution case data from'
-                this -> cp.scheduling-and-listing-system.listing-service 'requests court hearings to be listed by and queries hearing data from'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -> cp.users-and-groups 'looks up users, groups and organisations using' {
+                this -> hmcts.cp.scheduling-and-listing-system.listing-service 'requests court hearings to be listed by and queries hearing data from'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -> hmcts.cp.users-and-groups 'looks up users, groups and organisations using' {
                     technology 'JSON/HTTPS'
                 }
             }
@@ -149,13 +149,13 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 link https://github.com/hmcts/cpp-context-prosecution-casefile 'Repository'
 
                 this -> prosecution-case-file-database
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'stores prosecution case files'
                     description 'Stores generated respondent list PDFs and manages prosecution evidence file references from CPS, IDPC, and bulk scan uploads'
                 }
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -[mi]-> hmcts.cp.management-information-system.mi-report-data-service 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
             }
 
             prosecution-case-file-database = datastore {
@@ -176,16 +176,16 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 }
                 link https://github.com/hmcts/cpp-context-sjp 'Repository'
                 this -> sjp-database
-                this -> cp.results-distribution-system.resulting-service 'publishes case decisions to'
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.results-distribution-system.resulting-service 'publishes case decisions to'
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'stores SJP report payloads'
                     description 'Stores JSON template payloads for SJP transparency reports (public and press), enforcement notification attachments, and DVLA endorsement removal notifications'
                 }
-                this -[mi]-> cp.management-information-system.mi-system-data-service 'sends data to'
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -> cp.users-and-groups 'looks up users and groups using' {
+                this -[mi]-> hmcts.cp.management-information-system.mi-system-data-service 'sends data to'
+                this -[mi]-> hmcts.cp.management-information-system.mi-report-data-service 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -> hmcts.cp.users-and-groups 'looks up users and groups using' {
                     technology 'JSON/HTTPS'
                 }
             }
@@ -207,7 +207,7 @@ Authentication is per-user via the IdAM platform (one username and password per 
                     software-framework 'Java EE 8'
                 }
                 this -> assignment-database
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             assignment-database = datastore {
@@ -232,9 +232,9 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 this -> application-court-orders-database
                 this -> unified-search-datastore 'indexes court order data to'
                 this -> progression-service 'retrieves judicial child results from'
-                this -> cp.reference-data-system.reference-data 'looks up result definitions from'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up result definitions from'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             application-court-orders-database = datastore {
@@ -257,8 +257,8 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 link https://github.com/hmcts/cpp-context-unifiedsearch-query 'Repository'
 
                 this -> unified-search-datastore
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
             }
 
             unified-search-datastore = datastore {
@@ -281,13 +281,13 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 link https://github.com/hmcts/cpp-context-material 'Repository'
 
                 this -> material-database
-                this -> cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-2 'caches material query responses in'
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.shared-components-subdomain.redis-cache-system.redis-cache.redis-db-2 'caches material query responses in'
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'retrieves files for upload'
                     description 'Retrieves stored binary files (prosecution evidence, court documents, generated PDFs) for Alfresco upload, PDF conversion, and Azure blob archiving'
                 }
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
             }
 
             material-database = datastore {
@@ -310,12 +310,12 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 link https://github.com/hmcts/cpp-context-archiving 'Repository'
 
                 this -> archiving-database
-                this -> cp.shared-components-subdomain.file-service-system.file-service-database {
+                this -> hmcts.cp.shared-components-subdomain.file-service-system.file-service-database {
                     title 'stores case archive payloads'
                     description 'Stores prosecution case JSON for archive PDF generation by the document generator, and raw case detail JSON for inclusion in archived case ZIP bundles'
                 }
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
             }
 
             archiving-database = datastore {
@@ -338,9 +338,9 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 link https://github.com/hmcts/cpp-context-staging-dcs 'Repository'
 
                 this -> staging-dcs-database
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -> cp.users-and-groups 'looks up organisations using' {
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -> hmcts.cp.users-and-groups 'looks up organisations using' {
                     technology 'JSON/HTTPS'
                 }
             }
@@ -365,10 +365,10 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 link https://github.com/hmcts/cpp-context-correspondence 'Repository'
 
                 this -> correspondence-database
-                this -> cp.scheduling-and-listing-system.listing-service 'queries hearing data from'
-                this -[mi]-> cp.management-information-system.mi-report-data-service 'sends data to'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
+                this -> hmcts.cp.scheduling-and-listing-system.listing-service 'queries hearing data from'
+                this -[mi]-> hmcts.cp.management-information-system.mi-report-data-service 'sends data to'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
             }
 
             correspondence-database = datastore {
@@ -394,10 +394,10 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 }
                 link https://github.com/hmcts/service-cp-crime-caseadmin-case-management 'Repository'
 
-                this -> cp.case-management-database
+                this -> hmcts.cp.case-management-database
                 this -> progression-service 'Orchestrates and retrieves group case member details'
-                this -> cp.reference-data-system.reference-data 'looks up reference data for prosecutors and court house information'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -> hmcts.cp.reference-data-system.reference-data 'looks up reference data for prosecutors and court house information'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             case-management-database = datastore {
@@ -425,7 +425,7 @@ Authentication is per-user via the IdAM platform (one username and password per 
                 }
                 link https://github.com/hmcts/service-cp-caseadmin-case-urn-mapper 'Repository'
 
-                this -> cp.system-id-mapper 'resolves identifiers using'
+                this -> hmcts.cp.system-id-mapper 'resolves identifiers using'
             }
 
             prosecution-case-details-service = microservice {

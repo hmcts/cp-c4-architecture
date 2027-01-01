@@ -1,5 +1,5 @@
 model {
-    extend cp.case-administration-subdomain {
+    extend hmcts.cp.case-administration-subdomain {
         case-document-knowledge-system = product {
             title 'Case Document Knowledge'
             description 'Provides AI-generated answers to a catalogue of preset questions about case documents (IDPC material), with source citations, for cases listed at upcoming hearings'
@@ -18,9 +18,9 @@ model {
                 }
                 link https://github.com/hmcts/cpp-ui-ai-intelligence 'Repository'
 
-                cp.prosecution-casefile-ui -[ui-link]-> this 'opens the AI search tab for a case in'
+                hmcts.cp.prosecution-casefile-ui -[ui-link]-> this 'opens the AI search tab for a case in'
                 this -> case-document-knowledge-service 'retrieves preset case queries, AI answers, and source document links from'
-                this -> cp.progression-service 'retrieves prosecution case details from'
+                this -> hmcts.cp.progression-service 'retrieves prosecution case details from'
             }
 
             case-document-knowledge-service = microservice {
@@ -48,13 +48,13 @@ Maintains a versioned catalogue of preset queries (case-level and defendant-leve
                 link https://github.com/hmcts/cp-case-document-knowledge-service 'Repository'
 
                 this -> case-document-knowledge-database
-                this -> cp.hearing-service 'retrieves hearing summaries for courtrooms on a hearing date from'
-                this -> cp.progression-service 'searches IDPC court documents, checks case eligibility, and obtains material download URLs from'
-                this -> ai-rag-service 'submits case documents for ingestion, tracks ingestion status, and requests grounded answers with citations from' {
+                this -> hmcts.cp.hearing-service 'retrieves hearing summaries for courtrooms on a hearing date from'
+                this -> hmcts.cp.progression-service 'searches IDPC court documents, checks case eligibility, and obtains material download URLs from'
+                this -> hmcts.ai-rag-service 'submits case documents for ingestion, tracks ingestion status, and requests grounded answers with citations from' {
                     technology 'JSON/HTTPS via APIM Gateway'
                 }
-                this -[auth]-> cp.users-and-groups 'makes authorisation decisions using'
-                this -[audit]-> cp.audit-system.audit-message-broker 'sends data to'
+                this -[auth]-> hmcts.cp.users-and-groups 'makes authorisation decisions using'
+                this -[audit]-> hmcts.cp.audit-system.audit-message-broker 'sends data to'
             }
 
             case-document-knowledge-database = datastore {

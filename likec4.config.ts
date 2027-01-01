@@ -3,6 +3,9 @@ import { defineConfig } from 'likec4/config'
 import { loadIcons } from './generators/icons'
 import { viewToSvg } from './generators/view-to-svg'
 
+// Common Platform's element ID, the parent of every subdomain
+const PLATFORM_ID = 'hmcts.cp'
+
 export default defineConfig({
   name: 'common-platform',
   title: 'Common Platform',
@@ -79,10 +82,11 @@ export default defineConfig({
 
       for (const element of allElements) {
         // Extract hierarchy from ID
-        const idParts = element.id.split('.')
+        if (!element.id.startsWith(`${PLATFORM_ID}.`)) continue
+        const idParts = [PLATFORM_ID, ...element.id.slice(PLATFORM_ID.length + 1).split('.')]
 
         // Skip if not in expected hierarchy (need at least 3 parts)
-        if (idParts.length < 3 || idParts[0] !== 'cp') continue
+        if (idParts.length < 3) continue
 
         // Collect all products for later processing
         if (idParts.length === 3 && productKinds.includes(element.kind)) {

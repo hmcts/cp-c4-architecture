@@ -1,27 +1,29 @@
 views 'DLRM / Legacy Case Migration' {
-    view legacy-case-migration-system-context of cp.legacy-case-migration-system {
+    view legacy-case-migration-system-context of hmcts.cp.legacy-case-migration-system {
         title '[System Context] Legacy Case Migration System'
         include *
         where
             not (kind is application or kind is microservice or kind is functions or kind is datastore or kind is user-interface)
-        // include cp.court-hearings-subdomain._
-        // include cp.scheduling-and-listing-subdomain._
-        // include cp.case-administration-subdomain._
-        // include cp.opami-subdomain._
-        // include cp.case-ingestion-subdomain._
+        // include hmcts.cp.court-hearings-subdomain._
+        // include hmcts.cp.scheduling-and-listing-subdomain._
+        // include hmcts.cp.case-administration-subdomain._
+        // include hmcts.cp.opami-subdomain._
+        // include hmcts.cp.case-ingestion-subdomain._
         // exclude * -> *
-        // include * <-> cp.hearing-system
+        // include * <-> hmcts.cp.hearing-system
 
-        // style cp.case-administration-subdomain.*, cp.scheduling-and-listing-subdomain.*, cp.opami-subdomain.*, cp.case-ingestion-subdomain.* {
+        // style hmcts.cp.case-administration-subdomain.*, hmcts.cp.scheduling-and-listing-subdomain.*, hmcts.cp.opami-subdomain.*, hmcts.cp.case-ingestion-subdomain.* {
         //     color secondary
         // }
+        include element.kind = external-system <-> hmcts.cp.legacy-case-migration-system
     }
 
-    view legacy-case-migration-system-container-view of cp.legacy-case-migration-system {
+    view legacy-case-migration-system-container-view of hmcts.cp.legacy-case-migration-system {
         title '[Container View] Legacy Case Migration System'
         include *
         exclude * -> *
-        include * <-> cp.legacy-case-migration-system._
-        include cp.legacy-case-migration-system._ <-> cp.legacy-case-migration-system._
+        include element.kind = external-system <-> hmcts.cp.legacy-case-migration-system._
+        include * <-> hmcts.cp.legacy-case-migration-system._
+        include hmcts.cp.legacy-case-migration-system._ <-> hmcts.cp.legacy-case-migration-system._
     }
 }

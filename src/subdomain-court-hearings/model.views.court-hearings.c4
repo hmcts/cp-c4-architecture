@@ -64,8 +64,8 @@ views 'Court Hearings / Results Distribution' {
         include hmcts.cp.results-distribution-system._ <-> hmcts.cp.results-distribution-system._
         exclude * <-> *
             where kind is mi
-        // include cp.court-hearings-subdomain.hearing-system.staging-darts.*
-        // include * <-> cp.scheduling-and-listing-subdomain.scheduling-and-listing-system.*
+        // include hmcts.cp.court-hearings-subdomain.hearing-system.staging-darts.*
+        // include * <-> hmcts.cp.scheduling-and-listing-subdomain.scheduling-and-listing-system.*
     }
 }
 

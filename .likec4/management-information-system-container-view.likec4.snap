@@ -976,7 +976,7 @@
       drifts: null,
     },
     {
-      id: 'sdp',
+      id: 'hmcts.sdp',
       parent: null,
       level: 0,
       children: [],
@@ -985,7 +985,7 @@
       ],
       outEdges: [],
       title: 'Strategic Data Platform (SDP)',
-      modelRef: 'sdp',
+      modelRef: 'hmcts.sdp',
       shape: 'rectangle',
       color: 'muted',
       style: {
@@ -1638,7 +1638,7 @@
       id: 'and8dj',
       parent: null,
       source: 'hmcts.cp.opami-subdomain.management-information-system.mi-extract-blob-storage',
-      target: 'sdp',
+      target: 'hmcts.sdp',
       label: 'provides MI extract files to',
       relations: [
         '80wz8s',

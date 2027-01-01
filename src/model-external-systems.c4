@@ -1,11 +1,14 @@
 model {
     hmcts = organisation 'HMCTS' {
+        summary 'Executive agency of the Ministry of Justice'
+
         libra = external-system "Libra" "Heritage magistrates case management system (operated by CGI). Receives filtered police cases for prosecution from the Case Filter and manages fine accounts on its Gob (Government of Britain) financial enforcement side. A future Enforcement Integration project (CCT-1222, currently in design/planning) plans to add an inbound flow from Libra-Gob into the Common Platform Civil Interface for civil enforcement case auto-listing"
         xhibit = external-system "Xhibit" "Maintains court schedules for Crown Courts"
         rota = external-system "Rota" "Prepares sitting pattern for Magistrates Courts"
         cath = external-system "Court and Tribunal Hearings (CaTH)" "Publishing platform for lists, outcomes and judgements"
         darts = external-system "DARTS" "Manages digital audio recordings and transcripts"
         crime-idam = external-system "Crime IDAM" "Signs users in to Common Platform, and manages their accounts and organisations"
+        sdp = external-system "Strategic Data Platform (SDP)" "HMCTS data platform for reporting and analysis"
         dlrm-migration-platform = external-system "DLRM Migration Platform" "Platform for undertaking legacy system migrations"
         case-readiness = external-system {
             title 'Crime Case Readiness (CCR)'
@@ -32,6 +35,8 @@ Consumed by Common Platform via the APIM Gateway.
         }
     }
     laa = organisation 'Legal Aid Agency' {
+        summary 'Executive agency of the Ministry of Justice'
+
         court-data-adaptor = external-system {
             title 'Court Data Adaptor'
             summary 'Receives hearing results from Common Platform for Legal Aid Agency systems'
@@ -47,8 +52,9 @@ Consumed by Common Platform via the APIM Gateway.
         }
     }
     non-police-prosecutors = external-system "Non-Police Prosecutors (NPPs)" "Accredited non-police prosecuting authorities that submit prosecutions directly to Common Platform, authenticated at the APIM Gateway, which maps their certificate's Organisation Unit (OU) to a system user before the request reaches Common Platform. Covers two distinct audiences: criminal-case NPPs using CPPI (live users include e.g. Transport for London, TV Licensing and DVLA, among others); and non-police civil prosecuting authorities using CPCI (local authorities, regulatory bodies, and similar bodies prosecuting civil cases with non-criminal offence codes)"
-    sdp = external-system "Strategic Data Platform (SDP)" "MOJ data platform for operational reports and statistics"
     hmpps = organisation 'HMPPS' {
+        summary 'Executive agency of the Ministry of Justice'
+
         court-hearing-event-receiver = external-system {
             title 'Court Hearing Event Receiver'
             summary 'Receives hearing results from Common Platform and publishes them to other HMPPS services'

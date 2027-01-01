@@ -91,7 +91,7 @@ model {
                     icon tech:azure
                 }
 
-                this -> sdp 'provides MI extract files to'
+                this -> hmcts.sdp 'provides MI extract files to'
             }
 
             opami-ui = user-interface {
